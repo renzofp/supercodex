@@ -65,18 +65,20 @@ would mean repeating work. Skip routine checks and small fixes outside `$overnig
 
 ## Project documentation
 
-Before substantial work, automatically use [`$context`](../context/SKILL.md)
-in read-only mode if you lack enough context for the active project, including
-after switching projects. Reuse sufficient context and skip automatic orientation
-for trivial or unrelated tasks. Orient silently, surfacing only task-relevant
-findings, contradictions or blockers. Give a briefing when the user invokes
-`$context` explicitly.
+Before project-specific work, every Supercodex skill must read the project's
+designated map (default `.supercodex/context.md` at the project root) if present.
+This applies even to small tasks and familiar projects. Check each project as
+it enters scope. Reuse an unchanged map already read in this chat.
 
-During orientation, consult the project's designated map (default
-`.supercodex/context.md`) if present and verify relevant details against
-current files. Never create or refresh a missing or stale map automatically.
+Use the map to locate relevant code and docs. Verify claims against current
+files before relying on them. If the map is missing, continue without it.
 Only `$context refresh` or an explicit user request to save or update the map
 permits writing it.
+
+When substantial work needs more project context, automatically use
+[`$context`](../context/SKILL.md) in read-only mode. Orient silently and
+surface only task-relevant findings, contradictions or blockers. Give a
+briefing when the user invokes `$context` explicitly.
 
 Resolve source, glossaries, specs, decisions and handoffs from the active project
 root. Keep each in its authoritative location. Resolve skill dependencies and

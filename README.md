@@ -37,9 +37,9 @@ automatically. Run the same prompt again when major changes make the map stale.
 
 ## Workflow cheat sheet
 
-Start with your task, even in a fresh chat. Codex silently runs `$context`
-before substantial work when it needs more project knowledge. Send one prompt
-at a time and skip unnecessary steps.
+Start with your task, even in a fresh chat. Skills read the project's
+[map](#what-gets-saved) automatically if it exists. Send one prompt at a time
+and skip unnecessary steps.
 
 | Goal | Suggested sequence |
 | --- | --- |
@@ -71,10 +71,10 @@ $review Include my uncommitted changes.
 Codex can select `$context`, `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
 automatically. Invoke the others by name.
 
-Before substantial work, Codex [runs `$context` silently](instructions/working-agreements.md#project-documentation)
-when it needs more project context, including after switching projects. It reuses
-what it already knows and skips this step for trivial or unrelated tasks.
-It reports only findings, conflicts or blockers that affect the task.
+Every skill [checks the map](instructions/working-agreements.md#project-documentation)
+before working on a project, even for small tasks. Skills in the same chat
+reuse an unchanged map. A general question like bare `$help` needs no project.
+Codex silently runs `$context` when substantial work needs more background.
 Run `$context` yourself for a briefing.
 
 | Skill | When to use it |
@@ -103,8 +103,8 @@ Run `$context` yourself for a briefing.
   unless the project specifies another location. Aim for 1,000 tokens or fewer.
   Use relative links to source files and docs instead of repeating details.
   Keep essential information even if the map runs longer. Never pad a shorter
-  map. Plain `$context` is read-only. It checks the map against
-  current files when it needs to get oriented.
+  map. Plain `$context` is read-only. Skills verify relevant claims against
+  current files before relying on them.
 - **Plans.** Small plans stay in chat. Substantial plans save automatically in the
   project's planning location or `.supercodex/plans/<task-slug>.md`. Say “chat only”
   or specify a path to override. Revisions preserve unaffected package IDs.

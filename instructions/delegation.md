@@ -34,6 +34,9 @@ state the limitation and proceed directly where authorized.
 - Give each agent the checkout, task, file ownership, references, interfaces,
   dependencies, approved criteria, permitted checks and expected output.
   Ordinary tasks need no separate interview or spec.
+- The coordinator handles the skill's [project map check](working-agreements.md#project-documentation)
+  and passes relevant findings in each assignment. Subagents consult the map
+  only if the supplied context is insufficient or conflicts with current evidence.
 - Include the [comment ban](working-agreements.md#code-comments) in every editing
   assignment, including fresh and fallback agents. Delegates cannot expand scope,
   delegate further, or create or remove [worktrees](worktrees.md).
