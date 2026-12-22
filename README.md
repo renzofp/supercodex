@@ -16,9 +16,10 @@ Keep the checkout in place. Open your project in a fresh Codex chat.
 <details>
 <summary>Updating skills and agents</summary>
 
-Linked skill edits need no reinstall. To add individual top-level skills, run
-`bash link.sh help suggest` here for `$help` and `$suggest` and open a fresh chat. For other additions, renames or
-[role](agents/) changes, rerun `bash install.sh` and restart Codex.
+Linked skill edits need no reinstall. If you have the local `link.sh` helper,
+run `bash link.sh context` here to add just `$context` and open a fresh chat.
+Otherwise, or for renames and [role](agents/) changes, rerun `bash install.sh`
+and restart Codex.
 
 </details>
 
@@ -29,6 +30,7 @@ Send one prompt at a time and skip unnecessary steps.
 | Goal | Suggested sequence |
 | --- | --- |
 | Learn Supercodex or choose a workflow | `$help` for an overview, `$help I want to build a new feature` for a sequence, or `$help What should I use now?` to continue this chat |
+| Get up to speed on a project | `$context` for a read-only briefing or `$context refresh` to save the project map |
 | Understand existing behaviour | `$explain` |
 | Decide what to work on next | `$suggest` → choose a task → `$plan` if needed |
 | Review ideas from this chat | `$suggest` → decide what to pursue, defer or drop. Use `$inspect` for a disputed bug or fix. |
@@ -42,6 +44,7 @@ Send one prompt at a time and skip unnecessary steps.
 **Approving a spec, design or plan doesn't authorize implementation.** Specify the scope separately.
 
 ```text
+$context Focus on how orders reach the warehouse.
 $plan Break the approved redesign into work packages.
 $plan Revise WP-02 to preserve the existing API contract.
 $attack Implement WP-01 only.
@@ -51,12 +54,13 @@ $review Include my uncommitted changes.
 
 ## Choose a skill
 
-Codex can select `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
+Codex can select `$context`, `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
 automatically. Invoke the others by name.
 
 | Skill | When to use it |
 | --- | --- |
 | [`$help`](help/SKILL.md) | Choose between skills, see approval points and get copyable prompts. Read-only. Use `$suggest` to decide which work is worth doing. |
+| [`$context`](context/SKILL.md) | “How does this project fit together?” Check the architecture, main workflows and current state against the code. Name a project when working from a parent folder. |
 | [`$explain`](explain/SKILL.md) | “What calls this endpoint?” Trace callers, data flow, rules and downstream effects across systems. Save docs only on explicit request. |
 | [`$suggest`](suggest/SKILL.md) | “What should we tackle before the beta?” or “Which ideas from this chat are worth doing?” Check the evidence read-only, challenge assumptions and recommend what to do next, if anything. |
 | [`$inspect`](inspect/SKILL.md) | “Is this a bug?” Investigate a report or proposed fix read-only. Get a verdict, evidence, impact and recommended action. |
@@ -75,6 +79,10 @@ automatically. Invoke the others by name.
 
 ## What gets saved
 
+- **Project map.** `$context refresh` creates or updates the designated map
+  (default `.supercodex/context.md`). The [working agreements](instructions/working-agreements.md#project-documentation)
+  tell Codex to consult it when entering an unfamiliar project. Plain `$context`
+  works without a saved map.
 - **Plans.** Small plans stay in chat. Substantial plans save automatically in the
   project's planning location or `.supercodex/plans/<task-slug>.md`. Say “chat only”
   or specify a path to override. Revisions preserve unaffected package IDs.
@@ -86,7 +94,7 @@ automatically. Invoke the others by name.
   for each overnight run or substantial task that's costly to resume.
   It records progress, checks, blockers and the next authorized action.
 
-Check plans and review guides before staging. Only handoffs are added to Git ignores.
+Check project maps, plans and review guides before staging. Only handoffs are added to Git ignores.
 
 ## Project validation
 

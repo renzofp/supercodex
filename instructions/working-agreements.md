@@ -65,6 +65,19 @@ would mean repeating work. Skip routine checks and small fixes outside `$overnig
 
 ## Project documentation
 
+Before substantial work, automatically use [`$context`](../context/SKILL.md)
+in read-only mode if you lack enough context for the active project, including
+after switching projects. Reuse sufficient context and skip automatic orientation
+for trivial or unrelated tasks. Orient silently, surfacing only task-relevant
+findings, contradictions or blockers. Give a briefing when the user invokes
+`$context` explicitly.
+
+During orientation, consult the project's designated map (default
+`.supercodex/context.md`) if present and verify relevant details against
+current files. Never create or refresh a missing or stale map automatically.
+Only `$context refresh` or an explicit user request to save or update the map
+permits writing it.
+
 Resolve source, glossaries, specs, decisions and handoffs from the active project
 root. Keep each in its authoritative location. Resolve skill dependencies and
 format references relative to the skill itself.
