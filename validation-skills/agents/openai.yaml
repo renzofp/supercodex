@@ -1,0 +1,6 @@
+interface:
+  display_name: "Validation Skills"
+  short_description: "Create missing validation guides or refresh existing ones"
+  default_prompt: "Use $validation-skills to create this app’s local validation skill and feature maps if missing."
+policy:
+  allow_implicit_invocation: false

@@ -1,27 +1,30 @@
 ---
-name: create-validation-skill
-description: Create or refresh a validation skill and feature maps for one app by default. On explicit request, preview apps read-only or generate guides in batch across a workspace.
+name: validation-skills
+description: Create missing app validation skills and feature maps by default, or refresh existing guides. Supports read-only previews and explicit batches.
 ---
 
-# Create a validation skill
+# Validation skills
 
-## Choose the mode
+## Choose the operation
 
-- **Single app (default).** Identify one app from the request, manifests and existing skills. Ask if ambiguous. A parent folder alone never implies batch generation.
-- **Discovery only.** For a preview, dry run or no-write request, inventory the requested scope and stop. This takes precedence over generation. Use read-only inspection only. Never write files (including handoffs), run project code, launch apps or perform smoke checks.
-- **Batch.** Generate or refresh guides only when explicitly asked for multiple apps or all apps under a folder. Respect named targets and exclusions. Clarify an unclear scope before writing.
+- `$validation-skills` or `$validation-skills create` creates missing guides only. Skip existing guides.
+- `$validation-skills refresh` checks and updates existing guides and maps. Skip missing guides and recommend `create`.
 
-## Inventory for discovery and batch
+Target one app unless the user explicitly requests multiple apps or all apps under a folder. Respect exclusions and clarify ambiguous targets. A parent folder alone never implies a batch.
+
+For either operation, a preview, dry run or no-write request stops after read-only inventory. Never write files (including handoffs), run project code, launch apps or smoke-check during inventory.
+
+## Inventory for previews and batches
 
 1. Inspect the requested scope read-only. Find repository roots, including nested repositories and independently runnable apps in monorepos. If the owning repository root is outside the requested folder, report the app as blocked unless that root is also authorized. Skip symlinked directories, dependencies, virtual environments, build output, caches and archived projects. Deduplicate by real repository and app path.
-2. Follow each project's instructions and permissions. Confirm runnable apps from manifests, launch tasks and entry points. A manifest alone is insufficient. Match existing guides by app identity and preserve their names. Apply the output checks below before reading guides. Block ambiguous ownership, escaping paths and conflicting output names for all affected apps.
-3. Present a numbered list grouped by repository. Show each app, proposed guide path and action (create or review for refresh). List skipped and blocked targets separately with reasons and any coverage gaps. **Discovery ends here.**
+2. Confirm runnable apps from manifests, launch tasks and entry points. A manifest alone is insufficient. Apply the target checks below before reading guides. Block all apps affected by ambiguous ownership, escaping paths or conflicting output names.
+3. Group a numbered list by repository with each eligible app, guide path and requested action. Report skipped and blocked targets separately with reasons and coverage gaps.
 
-## Select apps for batch generation
+## Select a batch
 
-Keep the inventory read-only. Before writing, ask which eligible apps to include. Recommend a selection with a brief reason. Accept numbers, unambiguous names, all eligible apps, new guides only or cancel. Wait for an explicit selection, even when the initial request says “all”. If input is unavailable, return the preview and stop.
+Recommend a selection with a brief reason. Wait for explicit selection even if the initial request says “all”. Accept numbers, unambiguous names, all eligible apps, new guides only or cancel. If input is unavailable, return the preview and stop.
 
-Reuse a recent preview when the user selects from it. Recheck the selected targets, paths and actions before writing. Clarify ambiguous choices or changed mappings. Never add newly discovered apps to a confirmed selection or refresh existing guides under “new only”.
+Reuse a recent preview when the user selects from it. Recheck targets, paths and actions before writing. Clarify ambiguous choices or changed mappings. Never add newly discovered apps or refresh under “new only”.
 
 Process only selected apps using the steps below. When permitted, parallelize independent investigations in bounded groups using `frontend` for UI and `backend` for services or CLI apps. Give each delegate its project constraints and read-only scope. Investigate directly when unavailable. The coordinator owns writes. Continue past blocked apps.
 
@@ -32,18 +35,20 @@ Follow project instructions and permissions. Resolve the app's real repository r
 - Write only to this repository's `.agents/skills/validate-<app>/`. Never write to shared or global skill directories.
 - Use stable lowercase alphanumeric app and feature slugs with single internal hyphens. Keep the full skill name under 64 characters.
 - Before reading or writing output, reject traversal and check every component below the real root through the final file. Reject all symlinks, including dangling links. Stop on unrelated name collisions.
-- Read existing files first. Patch only evidence-backed changes. Preserve manual edits, unrelated maps and metadata. Report unresolved conflicts without overwriting them.
+- Match guides by app identity and preserve existing names. Read existing files first. Preserve manual edits, unrelated maps and metadata. Report conflicts without overwriting them.
 
 ## Investigate
 
 - Verify setup against task definitions, entry points, runtime configuration, fixtures and focused tests. Identify the working directory, dependencies, safe local mode, readiness signal and interaction tools.
-- Trace requested workflows through implementation to observable results. If none are specified, pick a few central user goals from navigation, routes or public commands. Group by goal across layers.
+- Trace requested workflows through implementation to observable results. Group by goal across layers. On `create` only, if no workflows are specified, pick a few central user goals from navigation, routes or public commands.
 - Cite repository-relative paths and symbols. Separate source-derived instructions from observations. Identify missing evidence. Never guess commands, ports, accounts or outcomes. Use variable names and synthetic examples only. Exclude secrets, private data and machine-specific paths.
-- You may smoke-check a documented local path only when safe, available, authorized and isolated. Inspect side effects first, bound the wait and clean up only resources you created. Generation grants no permission to install, migrate, contact external services or mutate shared data.
+- Smoke-check a documented local path only when safe, available, authorized and isolated. Inspect side effects first, bound the wait and clean up only resources you created. Neither operation grants permission to install, migrate, contact external services or mutate shared data.
+
+On `refresh`, compare the guide and maps against current requirements, implementation, tests and all user-facing navigation, routes and commands in scope. Identify missing, changed or removed workflows and broken steps or links. Update instructions and coverage only where evidence supports the change. Flag conflicting evidence, unclear expectations or possible regressions and preserve the affected expectations.
 
 ## Write the local skill
 
-Fill in `SKILL.md` with project details. Keep common procedures here and load relevant maps on demand.
+Use this structure for new guides and as a reference for targeted updates. Keep common procedures in `SKILL.md` and load relevant maps on demand.
 
 ```markdown
 ---

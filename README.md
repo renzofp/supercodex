@@ -95,7 +95,7 @@ Run `$context` yourself for a briefing.
 | [`$review`](review/SKILL.md) | Prepare a human review guide with prioritized diffs, callers, side effects and an IDE checklist. Runs no tests. |
 | [`$recheck`](recheck/SKILL.md) | Compare existing code against current rules. Separate bugs from convention violations without edits or tests. |
 | [`$correct`](third-party-skills/correct/SKILL.md) | Investigate a correction, recurring mistakes or conflicting instructions. Propose prevention and wait for approval before editing. |
-| [`$create-validation-skill`](create-validation-skill/SKILL.md) | Preview apps or create and refresh reusable [validation guides](#project-validation). |
+| [`$validation-skills`](validation-skills/SKILL.md) | Create missing [validation guides](#project-validation) by default or check and update existing guides with `refresh`. |
 
 ## What gets saved
 
@@ -120,19 +120,21 @@ Check project maps, plans and review guides before staging. Only handoffs are ad
 
 ## Project validation
 
-Guides are optional. Choose one app (default), a read-only preview without
-launching apps, or a batch. Batch writes wait for your selection by number,
-name, `all`, `new only` or `cancel`. You can reuse a recent preview.
+`$validation-skills` defaults to `create` for one app and skips existing guides.
+`refresh` checks existing guides and feature maps, corrects stale steps, adds
+missing coverage and flags possible app regressions. Preview is read-only.
+Batch writes wait for your selection, even when you request all apps.
 
 ```text
-$create-validation-skill Map pagination in the search app.
-$create-validation-skill Preview all apps under ~/projects.
-$create-validation-skill Create guides for all apps under ~/projects.
+$validation-skills
+$validation-skills create for the search app
+$validation-skills refresh pagination in the search app
+$validation-skills refresh all apps under ~/projects, preview only
 ```
 
-Version each app's `.agents/skills/validate-<app>/` in its repository. Rerun the
-generator to refresh feature maps. `$validate` and `$overnight` automatically read
-matching guides, skip ambiguous matches and fill gaps from code and tests.
+Version each app's `.agents/skills/validate-<app>/` in its repository.
+`$validate` and `$overnight` automatically read matching guides, skip ambiguous
+matches and fill gaps from code and tests.
 
 ## Coordination and permissions
 
@@ -162,7 +164,8 @@ Edit roles here. Linked roles may appear in Codex but fail to launch. The instal
 replaces links to these definitions, adopts identical copies and uses hashes in
 `$CODEX_HOME/.supercodex-agents` to refresh unchanged copies. On conflict, compare
 files, merge wanted edits into Supercodex, move the conflicting file aside and rerun.
-Check obsolete links after renames. Only known broken legacy `verify` links are retired.
+After renames, the installer retires only known broken `verify` and
+`create-validation-skill` links once their replacements are installed.
 
 The installer respects `core.excludesFile`, falling back to
 `$XDG_CONFIG_HOME/git/ignore` or `~/.config/git/ignore`. Setting the file to

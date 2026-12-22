@@ -181,3 +181,10 @@ if [[ -L "$old" && ! -e "$old/SKILL.md" && "$HOME/.agents/skills/validate" -ef "
         "$repo/verify"|"$HOME/projectsplus/skills/verify") unlink "$old" ;;
     esac
 fi
+old="$HOME/.agents/skills/create-validation-skill"
+replacement="$repo/validation-skills"
+if [[ -L "$old" && ! -e "$old/SKILL.md" && "$(readlink -n "$old" && printf /)" == "$repo/create-validation-skill/" &&
+      -f "$replacement/SKILL.md" && -s "$replacement/SKILL.md" &&
+      "$HOME/.agents/skills/validation-skills" -ef "$replacement" ]]; then
+    unlink "$old"
+fi
