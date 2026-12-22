@@ -23,14 +23,29 @@ and restart Codex.
 
 </details>
 
+### First use in a project (optional)
+
+For each project you work on regularly, open it in Codex and send this once
+to create a [project map](#what-gets-saved) for future chats.
+
+```text
+$context refresh
+```
+
+Codex can get oriented without a map. It never creates or updates one
+automatically. Run the same prompt again when major changes make the map stale.
+
 ## Workflow cheat sheet
 
-Send one prompt at a time and skip unnecessary steps.
+Start with your task, even in a fresh chat. Codex silently runs `$context`
+before substantial work when it needs more project knowledge. Send one prompt
+at a time and skip unnecessary steps.
 
 | Goal | Suggested sequence |
 | --- | --- |
 | Learn Supercodex or choose a workflow | `$help` for an overview, `$help I want to build a new feature` for a sequence, or `$help What should I use now?` to continue this chat |
-| Get up to speed on a project | `$context` for a read-only briefing or `$context refresh` to save the project map |
+| Get a read-only briefing in chat | Run `$context` when joining a project, returning after a break or checking Codex's understanding. For a narrower briefing, try `$context Focus on how orders reach the warehouse.` |
+| Save a project map for future chats | Run `$context refresh` [once per project](#first-use-in-a-project-optional) and again when the map is stale. |
 | Understand existing behaviour | `$explain` |
 | Decide what to work on next | `$suggest` → choose a task → `$plan` if needed |
 | Review ideas from this chat | `$suggest` → decide what to pursue, defer or drop. Use `$inspect` for a disputed bug or fix. |
@@ -44,7 +59,6 @@ Send one prompt at a time and skip unnecessary steps.
 **Approving a spec, design or plan doesn't authorize implementation.** Specify the scope separately.
 
 ```text
-$context Focus on how orders reach the warehouse.
 $plan Break the approved redesign into work packages.
 $plan Revise WP-02 to preserve the existing API contract.
 $attack Implement WP-01 only.
@@ -56,6 +70,12 @@ $review Include my uncommitted changes.
 
 Codex can select `$context`, `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
 automatically. Invoke the others by name.
+
+Before substantial work, Codex [runs `$context` silently](instructions/working-agreements.md#project-documentation)
+when it needs more project context, including after switching projects. It reuses
+what it already knows and skips this step for trivial or unrelated tasks.
+It reports only findings, conflicts or blockers that affect the task.
+Run `$context` yourself for a briefing.
 
 | Skill | When to use it |
 | --- | --- |
@@ -79,10 +99,12 @@ automatically. Invoke the others by name.
 
 ## What gets saved
 
-- **Project map.** `$context refresh` creates or updates the designated map
-  (default `.supercodex/context.md`). The [working agreements](instructions/working-agreements.md#project-documentation)
-  tell Codex to consult it when entering an unfamiliar project. Plain `$context`
-  works without a saved map.
+- **Project map.** `$context refresh` creates or updates `.supercodex/context.md`
+  unless the project specifies another location. Aim for 1,000 tokens or fewer.
+  Use relative links to source files and docs instead of repeating details.
+  Keep essential information even if the map runs longer. Never pad a shorter
+  map. Plain `$context` is read-only. It checks the map against
+  current files when it needs to get oriented.
 - **Plans.** Small plans stay in chat. Substantial plans save automatically in the
   project's planning location or `.supercodex/plans/<task-slug>.md`. Say “chat only”
   or specify a path to override. Revisions preserve unaffected package IDs.

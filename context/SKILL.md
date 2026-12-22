@@ -39,10 +39,11 @@ is specified. Write only that file inside the target project. Leave existing
 READMEs, architecture docs and handoffs intact. If writing is prohibited,
 give the proposed map in chat.
 
-Keep the map short enough to skim in a fresh chat. Capture the durable parts
-of the briefing with relative links to source entry points, contracts and
-authoritative docs. Keep task progress in handoffs. Omit secrets and
-machine-specific paths.
+Aim for 1,000 tokens or fewer when creating or refreshing the map. Keep
+essential information even if the map runs longer. Never pad a shorter map.
+Capture the durable parts of the briefing. Use relative links to source entry
+points, contracts and authoritative docs instead of repeating details. Keep
+task progress in handoffs. Omit secrets and machine-specific paths.
 
 Read the existing map before editing. Correct verified drift, preserve unrelated
 notes and leave unchanged content alone. Check that local links resolve. Report
