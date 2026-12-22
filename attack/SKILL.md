@@ -22,7 +22,10 @@ Do not write, run or delegate browser tests. List any needed browser checks in t
 
 ## Implement and review
 
-1. Assign UI work to `frontend` and logic, APIs and persistence to `backend`. Request the smallest complete fix using existing patterns and focused unit regression tests where warranted. Avoid unrelated cleanup, speculative abstractions and unnecessary dependencies.
+1. Assign UI work to `frontend` and logic, APIs and persistence to `backend`. Request the smallest complete change using existing patterns. Avoid unrelated cleanup, speculative abstractions and unnecessary dependencies.
+   - For bugs, reuse or write a focused unit regression test when practical, low-cost and permitted. Confirm it fails for the expected reason before editing the implementation and passes after the fix.
+   - For refactors, use existing tests or small characterization checks to capture observable behavior before editing and verify it stays the same afterward. Keep intentional behavior changes separate.
+   - If a pre-check is impractical or unauthorized, report the gap and use the best permitted alternative.
 2. Integrate the changes. Assign independent, read-only reviews to `behavior_validator` for correctness and regressions and `change_auditor` for scope and complexity. Add `security_reviewer` for sensitive changes. Supply the original requirements and actual changes without the implementers' conclusions.
 3. Verify findings against the code. Assign justified, in-scope corrections to a fresh `frontend` or `backend` agent and recheck affected behavior. If a fix causes a regression, reassess the approach before patching further. Avoid cosmetic churn and open-ended review cycles.
 
