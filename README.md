@@ -17,7 +17,7 @@ Keep the checkout in place. Open your project in a fresh Codex chat.
 <summary>Updating skills and agents</summary>
 
 Linked skill edits need no reinstall. To add individual top-level skills, run
-`bash link.sh explain plan` here and open a fresh chat. For other additions, renames or
+`bash link.sh help suggest` here for `$help` and `$suggest` and open a fresh chat. For other additions, renames or
 [role](agents/) changes, rerun `bash install.sh` and restart Codex.
 
 </details>
@@ -28,7 +28,10 @@ Send one prompt at a time and skip unnecessary steps.
 
 | Goal | Suggested sequence |
 | --- | --- |
+| Learn Supercodex or choose a workflow | `$help` for an overview, `$help I want to build a new feature` for a sequence, or `$help What should I use now?` to continue this chat |
 | Understand existing behaviour | `$explain` |
+| Decide what to work on next | `$suggest` → choose a task → `$plan` if needed |
+| Review ideas from this chat | `$suggest` → decide what to pursue, defer or drop. Use `$inspect` for a disputed bug or fix. |
 | Fix a bug or assess Copilot comments | `$inspect` → agree on findings and fix → `$attack` → `$validate` |
 | Design a feature | `$grill-me` or `$grill-with-docs` → approve spec → `$plan` if needed → confirm open design choices → approve plan |
 | Build a large feature | For each approved package, run `$attack` → `$validate` → `$review`. Validate the integrated workflows at the end. |
@@ -48,12 +51,14 @@ $review Include my uncommitted changes.
 
 ## Choose a skill
 
-Codex can select `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
+Codex can select `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
 automatically. Invoke the others by name.
 
 | Skill | When to use it |
 | --- | --- |
+| [`$help`](help/SKILL.md) | Choose between skills, see approval points and get copyable prompts. Read-only. Use `$suggest` to decide which work is worth doing. |
 | [`$explain`](explain/SKILL.md) | “What calls this endpoint?” Trace callers, data flow, rules and downstream effects across systems. Save docs only on explicit request. |
+| [`$suggest`](suggest/SKILL.md) | “What should we tackle before the beta?” or “Which ideas from this chat are worth doing?” Check the evidence read-only, challenge assumptions and recommend what to do next, if anything. |
 | [`$inspect`](inspect/SKILL.md) | “Is this a bug?” Investigate a report or proposed fix read-only. Get a verdict, evidence, impact and recommended action. |
 | [`$grill-me`](third-party-skills/grill-me/SKILL.md) | Challenge an idea and agree on scope, scenarios and acceptance criteria in chat. |
 | [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Run the same interview while recording project terminology and significant decisions. |

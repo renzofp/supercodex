@@ -1,0 +1,7 @@
+interface:
+  display_name: "Supercodex Help"
+  short_description: "Choose a Supercodex skill or workflow"
+  default_prompt: "Use $help to explain Supercodex skills and common workflows."
+
+policy:
+  allow_implicit_invocation: false

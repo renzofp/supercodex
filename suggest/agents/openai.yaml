@@ -1,0 +1,4 @@
+interface:
+  display_name: "Suggest"
+  short_description: "Choose what to work on next from project evidence"
+  default_prompt: "Use $suggest to assess this project and recommend what to work on next."
