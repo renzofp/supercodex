@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="762" viewBox="0 0 960 762" role="img" aria-labelledby="title description">
+  <title id="title">Supercodex · Working in an existing project</title>
+  <desc id="description">Get a read-only briefing with $context or save a map with $context refresh. Choose $explain to trace behavior, $inspect to assess a report, or $recheck to compare code with current rules. If a fix is needed, agree on it and authorize $attack, then run $validate. Use $validation-skills to create missing guides and $validation-skills refresh to update existing ones. Both $validate and $overnight use matching guides.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #162541 }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 2.4px; fill: #454ac4 }
+      .headline { font-size: 44px; font-weight: 700; letter-spacing: -1.6px }
+      .command { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 25px; font-weight: 700; letter-spacing: -.6px; fill: #4147c0 }
+      .question { font-size: 21px; font-weight: 700 }
+      .copy { font-size: 20px; fill: #354363 }
+      .dark .command { fill: #77ebcd; font-size: 22px }
+      .dark .copy { fill: #e1e9f6 }
+      .icon { fill: none; stroke: #373eaa; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round }
+      .path { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round }
+    </style>
+    <clipPath id="frame">
+      <rect width="960" height="762" rx="22"/>
+    </clipPath>
+    <pattern id="grid" width="34" height="19.6" patternUnits="userSpaceOnUse">
+      <path d="M0 0 34 19.6M34 0 0 19.6" stroke="#cbd2fa" stroke-width="1" fill="none"/>
+    </pattern>
+    <linearGradient id="paper">
+      <stop stop-color="#f4f6ff"/>
+      <stop offset="1" stop-color="#f4f6ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <path fill="#f4f6ff" d="M0 0H960V492H0Z"/>
+    <path fill="#12223e" d="M0 590H960V762H0Z"/>
+    <g aria-hidden="true">
+      <rect x="590" width="370" height="118" fill="url(#grid)"/>
+      <rect x="590" width="240" height="118" fill="url(#paper)"/>
+      <g transform="translate(824 62) rotate(-8)" class="path" stroke="#233267">
+        <path fill="#959fff" d="M-51 29V-26Q-51-32-45-32H-21L-12-23H40Q46-23 46-17V29Z"/>
+        <path fill="#87efd4" d="M-36-22-27-47 33-34 25 0H-36Z"/>
+        <path fill="#fff" d="M-30-39H21L33-27V8H-30Z"/>
+        <path fill="#c7ceff" d="M21-39V-27H33Z"/>
+        <path d="M-18-27H8M-18-18H17"/>
+        <path fill="#ffda79" d="M-51-4H-9L0-12H51Q56-12 55-6L47 30Q46 36 40 36H-37Q-43 36-44 30Z"/>
+        <path d="M-8 6-17 13-8 20M12 6 21 13 12 20M5 3-1 23" stroke-width="3.5"/>
+      </g>
+      <path d="M42 118H918M480 141V219" stroke="#c8cff1"/>
+    </g>
+
+    <g transform="translate(42 31)">
+      <path d="m0-6 7 6-7 6m12 0h10" class="path" stroke="#454ac4"/>
+      <text class="label" x="35" y="6">SUPERCODEX · EXAMPLE WORKFLOW</text>
+      <text class="headline" y="60">Working in an existing project</text>
+    </g>
+
+    <g class="icon" aria-hidden="true">
+      <g transform="translate(77 180)">
+        <circle r="34" fill="#c7ceff"/>
+        <circle r="28" fill="#fff"/>
+        <path d="M0-28V-23M0 28V23M-28 0H-23M28 0H23"/>
+        <path fill="#ffda79" d="M16-16 6 6-16 16-6-6Z"/>
+        <path fill="#87efd4" d="M16-16 6 6-6-6Z"/>
+        <circle r="3" fill="#fff"/>
+      </g>
+      <g transform="translate(549 180)">
+        <path fill="#fff" d="M-34-17-12-25 11-16 34-24V22L11 30-12 21-34 29Z"/>
+        <path fill="#c7ceff" d="M-12-25 11-16V30L-12 21Z"/>
+        <path d="M-25 14Q-22-4-5 6T23 11" stroke-dasharray="3 6"/>
+        <path fill="#ffda79" d="M10 1C5-5-4-14-4-22a14 14 0 1 1 28 0C24-14 15-5 10 1Z"/>
+        <circle cx="10" cy="-22" r="5" fill="#fff"/>
+      </g>
+    </g>
+    <text x="132" y="163" class="command">$context</text>
+    <text x="132" y="193" class="copy">Get a read-only briefing on<tspan x="132" dy="25">the project and its workflows.</tspan></text>
+    <text x="605" y="163" class="command">$context refresh</text>
+    <text x="605" y="193" class="copy">Save or update the optional<tspan x="605" dy="25">project map for future chats.</tspan></text>
+
+    <path d="M42 253H318M642 253H918" stroke="#c8cff1"/>
+    <text x="480" y="259" class="label" text-anchor="middle">CHOOSE A READ-ONLY CHECK</text>
+    <g class="icon" aria-hidden="true">
+      <g transform="translate(170 312)">
+        <path d="M-19 0H-10Q0 0 0-10V-12Q0-23 11-23H20M-10 0Q0 0 0 10V12Q0 23 11 23H20"/>
+        <circle cx="-29" r="10" fill="#ffda79"/>
+        <rect x="20" y="-32" width="19" height="18" rx="4" fill="#87efd4"/>
+        <rect x="20" y="14" width="19" height="18" rx="4" fill="#c7ceff"/>
+      </g>
+      <g transform="translate(480 312)">
+        <path d="M-8-20-16-31M8-20 16-31M-18-6-27-8-32-16M18-6 27-8 32-16M-20 6H-34M20 6H34M-16 19-27 22-32 30M16 19 27 22 32 30"/>
+        <circle cy="-12" r="13" fill="#c7ceff"/>
+        <rect x="-20" y="-12" width="40" height="43" rx="18" fill="#ffda79"/>
+        <path d="M-19 1H19M0 1V30"/>
+        <path d="M-9 11V13M9 11V13" stroke-width="5"/>
+      </g>
+      <g transform="translate(790 312)">
+        <rect x="-26" y="-29" width="52" height="63" rx="6" fill="#fff"/>
+        <rect x="-12" y="-35" width="24" height="13" rx="4" fill="#c7ceff"/>
+        <path d="m-16-9 4 4 7-8M2-9H15M-16 7l4 4 7-8M2 7H15M-16 22H-6M2 22H15"/>
+        <circle cx="23" cy="21" r="15" fill="#87efd4"/>
+        <path d="m16 21 5 5 9-10"/>
+      </g>
+    </g>
+    <g text-anchor="middle">
+      <text x="170" y="379" class="command">$explain</text>
+      <text x="170" y="414" class="question">Who calls this endpoint?</text>
+      <text x="170" y="443" class="copy">Trace callers, data flow<tspan x="170" dy="25">and downstream effects.</tspan></text>
+      <text x="480" y="379" class="command">$inspect</text>
+      <text x="480" y="414" class="question">Is this a bug?</text>
+      <text x="480" y="443" class="copy">Check the evidence, impact<tspan x="480" dy="25">and proposed fix.</tspan></text>
+      <text x="790" y="379" class="command">$recheck</text>
+      <text x="790" y="414" class="question">Does it follow our rules?</text>
+      <text x="790" y="443" class="copy">Distinguish bugs from<tspan x="790" dy="25">convention violations.</tspan></text>
+    </g>
+
+    <rect y="492" width="960" height="98" fill="#ffda79"/>
+    <g transform="translate(63 541)" class="path" stroke="#162541" stroke-width="3" aria-hidden="true">
+      <path d="M-3-5a15 15 0 1 1 10 10L1 11H-5V17H-11V22H-23V15Z"/>
+      <circle cx="16" cy="-14" r="3"/>
+    </g>
+    <text x="111" y="534" font-size="24" font-weight="700">Need a code change?</text>
+    <text x="111" y="563" font-size="19">Agree on the fix and authorize it.</text>
+    <rect x="487" y="514" width="431" height="54" rx="9" fill="#162541"/>
+    <g class="dark" text-anchor="middle">
+      <text x="592" y="549" class="command">$attack</text>
+      <path d="M666 541H728m-10-8 10 8-10 8" class="path" stroke="#ffda79"/>
+      <text x="816" y="549" class="command">$validate</text>
+    </g>
+
+    <g class="dark">
+      <g class="path" stroke="#77ebcd" aria-hidden="true">
+        <g transform="translate(75 648)">
+          <path fill="#20425b" d="M-23-26H7L20-13V27H-23Z"/>
+          <path d="M7-26V-13H20M-13-11H-3M-13-1H7M-13 9H-3"/>
+          <circle cx="18" cy="17" r="14" fill="#12223e"/>
+          <path d="M11 17H25M18 10V24" stroke="#ffda79"/>
+        </g>
+        <g transform="translate(541 648)">
+          <path d="M-25-3A26 26 0 0 1 22-14M22-27V-13H8M25 3A26 26 0 0 1-22 14M-22 27V13H-8"/>
+          <path d="m-9-1 6 6 12-13" stroke="#ffda79"/>
+        </g>
+      </g>
+      <text x="126" y="641" class="command">$validation-skills</text>
+      <text x="126" y="674" class="copy">Create missing app guides.</text>
+      <text x="592" y="641" class="command">$validation-skills refresh</text>
+      <text x="592" y="674" class="copy">Update existing guides.</text>
+      <path d="M42 703H918M480 616V680" stroke="#38526e"/>
+      <text x="480" y="740" text-anchor="middle" class="copy"><tspan class="command">$validate</tspan> and <tspan class="command">$overnight</tspan> use matching guides automatically.</text>
+    </g>
+  </g>
+</svg>

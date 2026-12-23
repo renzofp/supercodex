@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="724" viewBox="0 0 960 724" role="img" aria-labelledby="title description">
+  <title id="title">Supercodex · From idea to verified feature</title>
+  <desc id="description">One workflow for a large feature. Use $suggest to choose an idea, $grill-with-docs to agree on a spec, and $plan to define work packages. Approving the plan does not authorize implementation. For each package, authorize $attack, verify the result with $validate and ask $review to include uncommitted changes. Finally, run $validate across the whole feature.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #162541 }
+      .label { font-weight: 700; font-size: 15px; letter-spacing: 2.4px; fill: #454ac4 }
+      .headline { font-weight: 700; font-size: 44px; letter-spacing: -1.6px }
+      .command, .prompt { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: 700 }
+      .command { font-size: 25px; letter-spacing: -.6px; fill: #4147c0 }
+      .copy { font-size: 20px; fill: #354363 }
+      .build .command { fill: #77ebcd }
+      .build .copy { fill: #e1e9f6 }
+      .icon { stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none }
+      .path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+    <clipPath id="frame">
+      <rect width="960" height="724" rx="22"/>
+    </clipPath>
+    <pattern id="grid" width="34" height="19.6" patternUnits="userSpaceOnUse">
+      <path d="M0 0 34 19.6M34 0 0 19.6" stroke="#cbd2fa" stroke-width="1" fill="none"/>
+    </pattern>
+    <linearGradient id="paper">
+      <stop stop-color="#f4f6ff"/>
+      <stop offset="1" stop-color="#f4f6ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <path fill="#f4f6ff" d="M0 0H960V338H0Z"/>
+    <path fill="#12223e" d="M0 436H960V724H0Z"/>
+
+    <g aria-hidden="true">
+      <rect x="590" width="370" height="118" fill="url(#grid)"/>
+      <rect x="590" width="240" height="118" fill="url(#paper)"/>
+      <g transform="translate(825 26) scale(.84)" class="path" stroke="#233267">
+        <path fill="#494dc7" d="M-57 53 0 23 57 53V64L0 94-57 64Z"/>
+        <path fill="#a5afff" d="M-57 53 0 23 57 53 0 83Z"/>
+        <path fill="#efad3a" d="M-57 33 0 3 57 33V44L0 74-57 44Z"/>
+        <path fill="#ffda79" d="M-57 33 0 3 57 33 0 63Z"/>
+        <path fill="#30b8a2" d="M-57 13 0-17 57 13V24L0 54-57 24Z"/>
+        <path fill="#87efd4" d="M-57 13 0-17 57 13 0 43Z"/>
+        <path d="M0 43V54M0 63V74M0 83V94M-13 6-26 13-13 20M13 6 26 13 13 20M-6 23 6 3" stroke-width="3"/>
+      </g>
+      <path d="M42 118H918" stroke="#c8cff1"/>
+    </g>
+
+    <g transform="translate(42 31)">
+      <path d="m0-6 7 6-7 6m12 0h10" class="path" stroke="#454ac4"/>
+      <text class="label" x="35" y="6">SUPERCODEX · EXAMPLE WORKFLOW</text>
+      <text class="headline" y="60">From idea to verified feature</text>
+    </g>
+
+    <g class="path" stroke="#868adf" aria-hidden="true">
+      <path d="M233 180H414m-10-8 10 8-10 8M543 180H724m-10-8 10 8-10 8"/>
+      <path d="M852 180H904Q932 180 932 208V318m-8-10 8 10 8-10"/>
+    </g>
+
+    <g class="icon" stroke="#373eaa" aria-hidden="true">
+      <g transform="translate(170 180)">
+        <path fill="#ffda79" d="M-11 16C-11 6-23 4-23-10a23 23 0 0 1 46 0C23 4 11 6 11 16Z"/>
+        <path d="M-4 16V3L-10-5M4 16V3L10-5M-4 3H4M-12 23H12M-9 30H9M-4 36H4"/>
+        <path d="M-33-9H-40M33-9H40M-25-31-30-36M25-31 30-36M-29 12-35 17M29 12 35 17"/>
+      </g>
+      <g transform="translate(480 180)">
+        <path fill="#c7ceff" d="M-28-27H7L21-13V34H-28Z"/>
+        <path fill="#fff" d="M-21-34H14L28-20V27H-21Z"/>
+        <path fill="#c7ceff" d="M14-34V-20H28Z"/>
+        <path d="M-10-19H2M-10-8H14M-10 3H6M-10 14H-4"/>
+        <circle cx="22" cy="19" r="17" fill="#87efd4"/>
+        <path d="m14 19 5 5 11-11"/>
+      </g>
+      <g transform="translate(790 180)">
+        <path d="M0-10V20M-32 20V5H32V20"/>
+        <rect x="-22" y="-31" width="44" height="22" rx="5" fill="#b4bdff"/>
+        <rect x="-44" y="16" width="24" height="18" rx="4" fill="#fff"/>
+        <rect x="-12" y="16" width="24" height="18" rx="4" fill="#ffda79"/>
+        <rect x="20" y="16" width="24" height="18" rx="4" fill="#fff"/>
+      </g>
+    </g>
+
+    <g text-anchor="middle">
+      <text x="170" y="252" class="command">$suggest</text>
+      <text x="170" y="284" class="copy">Compare ideas and<tspan x="170" dy="25">choose one to pursue.</tspan></text>
+      <text x="480" y="252" class="command">$grill-with-docs</text>
+      <text x="480" y="284" class="copy">Set acceptance criteria<tspan x="480" dy="25">and approve the spec.</tspan></text>
+      <text x="790" y="252" class="command">$plan</text>
+      <text x="790" y="284" class="copy">Agree on the design and<tspan x="790" dy="25">approve the plan.</tspan></text>
+    </g>
+
+    <rect y="338" width="960" height="98" fill="#ffda79"/>
+    <g transform="translate(63 387)" class="icon" stroke="#162541" aria-hidden="true">
+      <path d="M-3-5a15 15 0 1 1 10 10L1 11H-5V17H-11V22H-23V15Z"/>
+      <circle cx="16" cy="-14" r="3"/>
+    </g>
+    <text x="111" y="380" font-size="24" font-weight="700">Authorize a work package</text>
+    <text x="111" y="409" font-size="19">Plan approval alone won’t start work.</text>
+    <rect x="487" y="360" width="431" height="54" rx="9" fill="#162541"/>
+    <text class="prompt" x="510" y="394" font-size="20"><tspan fill="#77ebcd">$attack</tspan><tspan fill="#fff"> Implement WP-01 only.</tspan></text>
+    <path d="M879 376H890V397H879Z" fill="#ffda79"/>
+
+    <g class="path" stroke="#52bba9" aria-hidden="true">
+      <path d="M28 456V476Q28 502 54 502H106m-10-8 10 8-10 8"/>
+      <path d="M233 502H414m-10-8 10 8-10 8M543 502H724m-10-8 10 8-10 8"/>
+    </g>
+
+    <g class="icon" stroke="#77ebcd" aria-hidden="true">
+      <g transform="translate(170 502)">
+        <rect x="-38" y="-30" width="76" height="60" rx="7" fill="#20425b"/>
+        <path d="M-37-14H37"/>
+        <path d="M-28-22H-27M-19-22H-18M-10-22H-9" stroke="#ffda79" stroke-width="4"/>
+        <path d="M-15 0-24 8-15 16M15 0 24 8 15 16M4-3-4 19" stroke="#eef5ff"/>
+      </g>
+      <g transform="translate(480 502)">
+        <circle cx="-6" cy="-6" r="27" fill="#20425b"/>
+        <path d="M-18-6-9 3 7-14" stroke-width="4" stroke="#eef5ff"/>
+        <path fill="#77ebcd" d="m16 10 19 19-6 6-19-19Z"/>
+      </g>
+      <g transform="translate(790 502)">
+        <path fill="#20425b" d="M0-22Q-16-35-38-29V23Q-16 17 0 30 16 17 38 23V-29Q16-35 0-22Z"/>
+        <path d="M0-21V29M-26 5H-12M-26 13H-16M12 5H26M12 13H22"/>
+        <path d="M-26-10H-12" stroke="#ffda79"/>
+        <path d="M12-10H26M19-17V-3" stroke="#eef5ff"/>
+      </g>
+    </g>
+
+    <g class="build" text-anchor="middle">
+      <text x="170" y="574" class="command">$attack</text>
+      <text x="170" y="606" class="copy">Build, run unit tests and<tspan x="170" dy="25">get independent reviews.</tspan></text>
+      <text x="480" y="574" class="command">$validate</text>
+      <text x="480" y="606" class="copy">Test the agreed scenarios,<tspan x="480" dy="25">including any browser flows.</tspan></text>
+      <text x="790" y="574" class="command">$review</text>
+      <text x="790" y="606" class="copy">Ask for a diff walkthrough<tspan x="790" dy="25">including uncommitted edits.</tspan></text>
+    </g>
+
+    <path d="M42 658H918" stroke="#38526e"/>
+    <g class="path" stroke="#77ebcd" aria-hidden="true">
+      <path d="M43 690a12 12 0 1 1 3 10M43 681V690H52"/>
+      <path d="M398 704V678L420 685 398 692" fill="#77ebcd"/>
+    </g>
+    <text x="82" y="698" font-size="20" font-weight="700" style="fill:#fff">Repeat for each package.</text>
+    <text x="440" y="698" font-size="20" style="fill:#fff">Finish with <tspan class="prompt" fill="#77ebcd">$validate</tspan> across the whole feature.</text>
+  </g>
+</svg>

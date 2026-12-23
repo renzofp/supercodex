@@ -2,6 +2,10 @@
 
 Codex skills and specialist agents for understanding, planning, building and checking software.
 
+[Installation](#installation) · [Existing projects](#existing-projects) · [Workflow cheat sheet](#workflow-cheat-sheet) · [Skill catalog](#choose-a-skill)
+
+![Feature workflow. Choose an idea with $suggest, approve the spec with $grill-with-docs and the plan with $plan. Authorize $attack for each package, run $validate and ask $review to include uncommitted changes. Run $validate on the full feature at the end.](assets/feature-workflow.svg)
+
 ## Installation
 
 On macOS or Linux with Git installed, run this from the Supercodex checkout.
@@ -22,6 +26,10 @@ Otherwise, or for renames and [role](agents/) changes, rerun `bash install.sh`
 and restart Codex.
 
 </details>
+
+## Existing projects
+
+![Use $context for a briefing or $context refresh to save the project map. Choose $explain to trace behavior, $inspect to assess a bug report or $recheck to compare code with current rules. For an authorized fix, use $attack then $validate. Create missing app guides with $validation-skills or update them with $validation-skills refresh.](assets/existing-project-workflow.svg)
 
 ### First use in a project (optional)
 
@@ -47,6 +55,8 @@ and skip unnecessary steps.
 | Get a read-only briefing in chat | Run `$context` when joining a project, returning after a break or checking Codex's understanding. For a narrower briefing, try `$context Focus on how orders reach the warehouse.` |
 | Save a project map for future chats | Run `$context refresh` [once per project](#first-use-in-a-project-optional) and again when the map is stale. |
 | Understand existing behaviour | `$explain` |
+| Check code against current project rules | `$recheck` for a read-only comparison, including after a rule changes. |
+| Prepare [app validation guides](#project-validation) | Use `$validation-skills` for missing guides or `$validation-skills refresh` for existing ones. |
 | Decide what to work on next | `$suggest` → choose a task → `$plan` if needed |
 | Review ideas from this chat | `$suggest` → decide what to pursue, defer or drop. Use `$inspect` for a disputed bug or fix. |
 | Fix a bug or assess Copilot comments | `$inspect` → agree on findings and fix → `$attack` → `$validate` |
