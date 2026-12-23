@@ -4,7 +4,7 @@ Codex skills and specialist agents for understanding, planning, building and che
 
 [Installation](#installation) · [Existing projects](#existing-projects) · [Workflow cheat sheet](#workflow-cheat-sheet) · [Skill catalog](#choose-a-skill)
 
-![Feature workflow. Choose an idea with $suggest, approve the spec with $grill-with-docs and the plan with $plan. Authorize $attack for each package, run $validate and ask $review to include uncommitted changes. Run $validate on the full feature at the end.](assets/feature-workflow.svg)
+![Feature workflow. Choose an idea with $suggest, approve the spec with $grill-with-docs and the plan with $plan. Authorize $attack for each package, run $validate and ask $review to include uncommitted changes. Run $validate on the full feature at the end. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $recheck if rules change.](assets/feature-workflow.svg)
 
 ## Installation
 
@@ -29,7 +29,7 @@ and restart Codex.
 
 ## Existing projects
 
-![Use $context for a briefing or $context refresh to save the project map. Choose $explain to trace behavior, $inspect to assess a bug report or $recheck to compare code with current rules. For an authorized fix, use $attack then $validate. Create missing app guides with $validation-skills or update them with $validation-skills refresh.](assets/existing-project-workflow.svg)
+![Use $context for a briefing or $context refresh to save the project map. Choose $explain to trace behavior, $inspect to assess a bug report or $recheck to compare code with current rules. For an authorized fix, use $attack then $validate. Create missing app guides with $validation-skills or update them with $validation-skills refresh. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $recheck if rules change.](assets/existing-project-workflow.svg)
 
 ### First use in a project (optional)
 
