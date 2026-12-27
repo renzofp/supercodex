@@ -1,6 +1,6 @@
 ---
 name: validate
-description: Validate existing changes or code review findings without implementing fixes. Assess necessity and branch attribution, write and run unit and Playwright tests, manually test in a live browser, and report results and commit readiness.
+description: Verify current changes against requirements without product fixes. Run applicable tests and manual checks, or use check for a read-only assessment of existing evidence.
 ---
 
 # Validate
@@ -8,6 +8,12 @@ description: Validate existing changes or code review findings without implement
 **Verification only.** Follow the agreed scope and restrictions on Git, testing and environment access. Clarify an ambiguous target before editing. Apply these limits to all delegates.
 
 Preserve existing work. Edit only tests and necessary test-only fixtures or helpers. Never implement fixes, change application code or configuration, weaken assertions, commit, push or deploy.
+
+## Operations
+
+- Bare `$validate` verifies the current implementation against agreed requirements. Identify the intended change before starting.
+- `$validate existing tests only` runs only permitted existing tests. Report the results and gaps, then stop. Skip test authoring and separate live checks.
+- `$validate check` assesses coverage without execution. Read applicable guides, source, assertions and available results. Map requirements to evidence, distinguishing existing coverage from observed passes. Report missing cases, stale results and the smallest verification needed. Stop before test authoring, execution, browser or service access, writes or handoffs. Apply these limits to delegates too.
 
 ## Optional app guidance
 
@@ -32,8 +38,8 @@ Only substitute a generic agent for an unavailable role. Keep the same task and 
 Follow the [worktree policy](../instructions/worktrees.md) for baseline comparisons. If a separate checkout is unavailable, use permitted evidence and report attribution limits.
 
 - **Necessity** — Cite the requirement and observed behavior for each request. Distinguish defects from preferences and already satisfied requests.
-- **Attribution** — Check each issue, especially review findings, against the user-specified base or otherwise `develop` or `main`. Prefer reproducing the same case on both revisions. Otherwise trace the diff and relevant code. Separate tested results from inference. A touched line or failing branch test alone cannot establish cause. Mark insufficient evidence as unknown.
-- **Pre-existing issues** — If the branch explicitly aims to fix an existing issue, verify its resolution. Otherwise, flag it briefly as pre-existing and out of scope. Never recommend fixing it, investigate it further, or count it against commit or merge readiness. Only recommend fixes for defects introduced or worsened by the branch.
+- **Attribution** — Check each issue, especially review findings, against the [comparison base](../instructions/working-agreements.md#comparison-base). Prefer reproducing the same case on both revisions. Otherwise trace the diff and relevant code. Separate tested results from inference. A touched line or failing branch test alone cannot establish cause. Mark insufficient evidence as unknown.
+- **Pre-existing issues** — Verify defects the branch aims to fix against the agreed criteria. Flag unrelated pre-existing issues briefly and exclude them from further investigation, recommendations and readiness decisions.
 
 ## Validate
 
@@ -48,7 +54,9 @@ Follow project conventions. Reuse coverage and write or extend tests for gaps. R
 
 ### Local and browser checks
 
-1. **Database** — Start a local test database if needed.
+Select checks for the affected surface. For example, exercise CLI inputs and exit codes or API contracts directly. Steps 4–5 and their fallback apply only to browser workflows. Bound startup waits and clean up only resources created by this run, even on failure.
+
+1. **Database** — Start a local test database if needed and authorized.
 2. **Unit tests** — Write focused tests for affected logic and edge cases. Run them and related existing tests against the final changes.
 3. **Server** — If the app is offline, start a temporary local server or ask the user to start it if necessary. Stop any server you started when verification ends.
 4. **Playwright** — Write and run UI tests asserting visible outcomes and relevant persistence. Identify mocks. Unless a specific browser is required, prefer Playwright's Firefox build or WebKit when available. Avoid Chrome and repeated launches of any crashing browser.
@@ -66,5 +74,5 @@ Keep failures visible. Continue independent checks and explain skipped, blocked 
 - For each material workflow, give the action, expected and observed outcomes, and concise evidence such as a before/after value, screenshot or assertion result. Verify relevant side effects and persistence by reloading or reading back state. Capture failing steps and errors or unexpected states. Redact secrets and personal data before saving or sharing evidence. Identify gaps caused by mocks or access limits.
 - Report each layer separately with commands, actual pass/fail/skip counts, manual observations and failure reproduction steps. Distinguish confirmed pre-existing failures, unknown causes and environment problems.
 - List changed files by repository and comparison base with lines added and deleted per file. Identify verification edits, include untracked tests and mark binary or unavailable counts explicitly.
-- State remaining risks and commit and merge readiness. Block a merge only when evidence proves the branch introduced or worsened a defect and the impact requires a fix before merge. For each blocker, show what changed relative to the base, who or what is affected, and why deferring the fix is unacceptable. A new code path alone does not prove a regression. If either condition is unproven, report the finding or verification gap as non-blocking.
+- State remaining risks and commit and merge readiness. A failed mandatory requirement blocks completion even if it also fails on the base. Mark readiness unverified when required evidence is missing. Separately, block on regressions only when evidence proves the branch introduced or worsened a defect requiring a fix before merge. For each blocker, show what changed relative to the base, who or what is affected, and why deferring the fix is unacceptable. A new code path alone does not prove a regression. Keep unproven regressions separate from acceptance failures.
 - If ready, suggest a short commit message per affected repository. Stop after reporting.

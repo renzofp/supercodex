@@ -7,11 +7,13 @@ description: Run $attack and $validate unattended after agreeing on a solution. 
 
 Read [`$attack`](../attack/SKILL.md) and [`$validate`](../validate/SKILL.md) directly. The coordinator runs both phases using each skill's constraints, named roles and fallbacks. Do not spawn another team around them.
 
+Bare `$overnight` starts or resumes only the clearly identified, authorized task. If the scope or acceptance criteria are missing, report what is needed and stop before editing.
+
 ## Start or resume
 
 Follow the [worktree policy](../instructions/worktrees.md). Unattended operation grants no permission to create or remove worktrees. Defer work requiring unapproved isolation.
 
-Start or resume the [living handoff](../instructions/working-agreements.md#living-handoffs) before implementation. The coordinator updates it from each phase report before continuing automatically. Record whether the single correction round has been used. Resuming never resets that limit.
+Start or resume the [living handoff](../instructions/working-agreements.md#living-handoffs) before implementation. The coordinator updates it from each phase report before continuing automatically. Record the single correction round as started before dispatching corrective edits. On interruption, reconcile partial work and verify it without starting a new round. If the allowance cannot be established, defer corrections. Resuming never resets that limit.
 
 ## Unattended operation
 

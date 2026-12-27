@@ -1,4 +1,4 @@
 interface:
   display_name: "Supercodex Help"
-  short_description: "Choose a Supercodex skill or workflow"
-  default_prompt: "Use $help to explain Supercodex skills and common workflows."
+  short_description: "Choose a workflow or check Supercodex installation health"
+  default_prompt: "Use $help to recommend where to start or what to do next."

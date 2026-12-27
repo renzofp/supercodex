@@ -99,7 +99,8 @@ class ClaudePilotTests(unittest.TestCase):
             for name, resources in {
                 "help": ["../README.md"],
                 "domain-modeling": ["./ADR-FORMAT.md", "./GLOSSARY-FORMAT.md"],
-                "grill-with-docs": ["../grilling/SKILL.md", "../domain-modeling/SKILL.md"],
+                "grill-me": ["../grilling/INTERVIEW.md"],
+                "grill-with-docs": ["../grilling/INTERVIEW.md", "../domain-modeling/SKILL.md"],
             }.items():
                 _, body = document(plugin / "skills" / name / "SKILL.md")
                 self.assertIn("relative", body)
@@ -186,10 +187,10 @@ class ClaudePilotTests(unittest.TestCase):
 
     def test_reject_ambiguous_inventory(self):
         with fixture() as f:
-            for extra in ("grilling", "../inspect"):
+            for extra in ("grill-me", "grilling", "../inspect"):
                 with self.subTest(extra=extra):
                     self.assert_rejected(f, [*ADAPTATIONS, extra])
-            shutil.copytree(f.repo / "third-party-skills/grilling", f.repo / "grilling")
+            shutil.copytree(f.repo / "third-party-skills/grill-me", f.repo / "grill-me")
             self.assert_rejected(f)
 
     def test_reject_malformed_metadata(self):
@@ -249,10 +250,10 @@ class ClaudePilotTests(unittest.TestCase):
     def test_reject_missing_and_escaping_sources(self):
         with fixture() as f:
             for relative in (
-                "context/agents/openai.yaml", "third-party-skills/grilling/SKILL.md",
+                "context/agents/openai.yaml", "third-party-skills/grilling/INTERVIEW.md",
                 "instructions/claude.md", "third-party-skills/correct/LICENSE",
                 "third-party-skills/LICENSE", "third-party-skills/domain-modeling/ADR-FORMAT.md",
-                "third-party-skills/grilling/agents/openai.yaml", "README.md",
+                "third-party-skills/grill-me/agents/openai.yaml", "README.md",
                 "inspect/SKILL.md", "agents/backend.toml",
             ):
                 with self.subTest(relative=relative):

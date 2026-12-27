@@ -7,9 +7,11 @@ description: Implement the agreed change, use frontend or backend specialists an
 
 Implement the agreed solution within the conversation and repository constraints. Clarify an ambiguous target before editing. Never commit, push or deploy.
 
+Bare `$attack` implements only the agreed task or package. If the authorized scope is unclear, ask before editing. Never infer approval for the entire plan.
+
 ## Check scope
 
-Confirm the change is necessary. For a code review fix, check whether this branch introduced the issue. If it already exists on `develop` and fixing it is outside the branch's purpose, explain why and stop implementation.
+Confirm the change is necessary. For a code review fix, check whether this branch introduced the issue. If it already exists on the comparison base and fixing it is outside the branch's purpose, explain why and stop implementation.
 
 Do not write, run or delegate browser tests. List any needed browser checks in the report. `$validate` is an optional follow-up.
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="870" viewBox="0 0 960 870" role="img" aria-labelledby="title description">
   <title id="title">Supercodex · Working in an existing project</title>
-  <desc id="description">Get a read-only briefing with $context or save a map with $context refresh. Choose $explain to trace behavior, $inspect to assess a report, or $recheck to compare code with current rules. If a fix is needed, agree on it and authorize $attack, then run $validate. Use $validation-skills to create missing guides and $validation-skills refresh to update existing ones. Both $validate and $overnight use matching guides. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $recheck if rules change.</desc>
+  <desc id="description">Get a read-only briefing with $context or save a map with $context refresh. Choose $explain to trace behavior, $inspect to assess a report, or $inspect to compare code with current rules. If a fix is needed, agree on it and authorize $attack, then run $validate. Use $validation-skills to create missing guides and $validation-skills refresh to update existing ones. Both $validate and $overnight use matching guides. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $inspect if rules change.</desc>
   <defs>
     <style>
       text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #162541 }
@@ -103,7 +103,7 @@
       <text x="480" y="379" class="command">$inspect</text>
       <text x="480" y="414" class="question">Is this a bug?</text>
       <text x="480" y="443" class="copy">Check the evidence, impact<tspan x="480" dy="25">and proposed fix.</tspan></text>
-      <text x="790" y="379" class="command">$recheck</text>
+      <text x="790" y="379" class="command">$inspect</text>
       <text x="790" y="414" class="question">Does it follow our rules?</text>
       <text x="790" y="443" class="copy">Distinguish bugs from<tspan x="790" dy="25">convention violations.</tspan></text>
     </g>
@@ -154,7 +154,7 @@
       <text x="123" y="78" class="command" style="fill:#086456">$correct</text>
       <path d="M337 23V85" stroke="#8bcebc"/>
       <text x="365" y="45" font-size="20" font-weight="700">Why did this happen, and how can we prevent it?</text>
-      <text x="365" y="77" font-size="19">Approve any edits first. If the rules change, run <tspan class="command" style="fill:#086456;font-size:20px">$recheck</tspan>.</text>
+      <text x="365" y="77" font-size="19">Approve any edits first. If the rules change, run <tspan class="command" style="fill:#086456;font-size:20px">$inspect</tspan>.</text>
     </g>
   </g>
 </svg>

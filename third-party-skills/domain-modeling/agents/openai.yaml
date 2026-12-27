@@ -1,3 +1,4 @@
 interface:
   display_name: "Domain Modeling"
-  short_description: "Build and sharpen a domain model"
+  short_description: "Resolve terms or check and refresh glossaries and ADRs"
+  default_prompt: "Use $domain-modeling to resolve terminology in the current discussion."

@@ -9,12 +9,39 @@ files grant no extra permissions and do not change the active project.
 - Add dependencies, change the environment or access external systems only when
   the request requires it.
 
+## Skill operations
+
+For a bare command, use the most recent relevant subject, supplied material and
+active project. Reuse settled decisions. Ask one focused question only when a
+necessary target is missing or ambiguous. Never infer permission from context.
+
+A leading `check` or `refresh` selects that operation where supported, on
+either host. Keep any following target in scope. Never treat a read-only
+request as permission to run the default or write files. If the requested
+operation is unsupported, explain the closest safe option.
+
+- **Default** performs the skill's primary task within its normal permissions.
+- **check** compares existing work with current evidence. Report discrepancies,
+  gaps and proposed corrections in chat. Keep every step and delegate read-only.
+  No handoff writes, project execution, tests, reproductions or repairs.
+- **refresh** reconciles the named artifact in place. Preserve valid content,
+  human notes, approvals and unrelated work. Flag disputed intent instead of
+  copying implementation drift into requirements. Report changes and gaps.
+  If the target is missing, suggest the creation command unless the skill
+  explicitly supports creation on refresh.
+
 ## Code comments
 
 No agent may add or rewrite comments in code, tests, scripts or configuration.
 This includes inline, block and documentation comments, TODOs and commented-out
 code. Preserve existing comments on retained code. Use clear names and structure,
 explain decisions in chat and check the final changes for new comments.
+
+## Comparison base
+
+For branch comparisons use the requested base, then the known PR target,
+then the appropriate local `develop` or `main`. If ambiguous or inaccessible,
+report attribution as unknown. Respect project Git restrictions.
 
 ## Tests and checks
 

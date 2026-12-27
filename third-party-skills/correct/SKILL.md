@@ -9,7 +9,8 @@ Adapted from [Lauren Tan (@poteto)'s Correct skill](https://github.com/cursor/pl
 
 ## Investigate read-only
 
-Use the narrowest scope that answers the request. If the target is unclear,
+`$correct` alone investigates the most recent relevant assistant mistake in this
+conversation. Use the narrowest scope that answers the request. If the target is unclear,
 ask which incident, history range or instruction set to examine.
 
 - **Specific correction** — Compare what happened with what the user expected.

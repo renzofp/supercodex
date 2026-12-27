@@ -1,3 +1,4 @@
 interface:
   display_name: "Review"
-  short_description: "Guide a human through high-impact PR changes"
+  short_description: "Create, check or refresh an IDE review guide"
+  default_prompt: "Use $review to generate an IDE guide for the current change."

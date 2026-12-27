@@ -7,6 +7,8 @@ description: Recommend what to work on next in a software project. Use for open-
 
 Stay read-only and report in chat. Respect project permissions. A recommendation grants no authority to implement, run tests, publish tickets or change project state.
 
+Bare `$suggest` evaluates the ideas under discussion. Without a shortlist, recommend the next worthwhile step for the active project.
+
 ## Establish what matters now
 
 Identify the target project, intended users, current milestone and constraints. Start with the user's stated goal. Use available specs, decisions, handoffs, backlog and feedback to fill gaps. If the goal is unclear, state a reasonable assumption. Ask a focused question only when the answer would materially change the choice and the evidence cannot resolve it.

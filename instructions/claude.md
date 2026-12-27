@@ -18,7 +18,7 @@ or permissions to resolve a conflict.
 - A reference or recommendation never starts a manual workflow. When the user
   explicitly requests a compound workflow, read its linked component files
   directly. For example, overnight uses attack and validate, and grill-with-docs
-  uses grilling and domain-modeling. Apply each component's limits within that
+  uses the internal interview guide and domain-modeling. Apply each component's limits within that
   request. Do not require separate slash commands or enable automatic invocation.
 - Resolve relative links from the original files in this checkout. Use the
   active project for source, maps, plans, handoffs and app validation guides.

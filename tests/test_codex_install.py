@@ -11,12 +11,12 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parents[1]
 AUTOMATIC = {
     "context", "correct", "domain-modeling", "explain", "help",
-    "inspect", "plan", "recheck", "review", "suggest",
+    "inspect", "plan", "review", "suggest",
 }
 MANUAL = {
-    "attack", "grill-me", "grill-with-docs", "grilling", "overnight", "validate", "validation-skills",
+    "attack", "grill-me", "grill-with-docs", "overnight", "validate", "validation-skills",
 }
-ADAPTATIONS = {"correct", "domain-modeling", "grill-me", "grill-with-docs", "grilling"}
+ADAPTATIONS = {"correct", "domain-modeling", "grill-me", "grill-with-docs"}
 ROLES = {
     "architect": "b995ea43551c1aa66d86d2b3134ee35d1dcbc785",
     "backend": "5005452e82c6911a320c423ba7c7c5825eb3a34e",
@@ -118,6 +118,31 @@ def snapshot(root):
     }
 
 
+class CatalogTests(unittest.TestCase):
+    def test_public_operations(self):
+        catalog = (SOURCE / "README.md").read_text().split("## Choose a skill", 1)[1].split("\n## ", 1)[0]
+        rows = [line.split("|")[1:-1] for line in catalog.splitlines() if line.startswith("| [`$")]
+        self.assertEqual(len(rows), len(AUTOMATIC | MANUAL))
+        refresh = {"context", "plan", "review", "domain-modeling", "grill-with-docs", "validation-skills"}
+        for name in AUTOMATIC | MANUAL:
+            with self.subTest(name=name):
+                base = SOURCE / "third-party-skills" if name in ADAPTATIONS else SOURCE
+                path = base / name / "SKILL.md"
+                link = f"[`${name}`]({path.relative_to(SOURCE)})"
+                row, = [row for row in rows if link in row[0]]
+                label, default, check, update = (cell.strip() for cell in row)
+                self.assertEqual("**explicit**" in label, name in MANUAL)
+                self.assertTrue(default)
+                body = path.read_text()
+                for mode, cell, supported in (
+                    ("check", check, name in refresh | {"help", "validate"}),
+                    ("refresh", update, name in refresh),
+                ):
+                    self.assertEqual(cell != "—", supported, mode)
+                    if supported:
+                        self.assertIn(f"`${name} {mode}`", body)
+
+
 class CodexInstallTests(unittest.TestCase):
     def test_escape_rejected_before_install(self):
         with fixture() as f, tempfile.TemporaryDirectory(dir="/tmp") as other:
@@ -175,6 +200,9 @@ class CodexInstallTests(unittest.TestCase):
     def test_clean_and_repeat(self):
         with fixture() as f:
             self.assert_install(f)
+            internal = f.repo / "third-party-skills/grilling"
+            self.assertFalse((internal / "SKILL.md").exists())
+            self.assertFalse((internal / "agents/openai.yaml").exists())
             before = snapshot(f.root)
             f.install()
             self.assertEqual(snapshot(f.root), before)
@@ -238,6 +266,47 @@ class CodexInstallTests(unittest.TestCase):
                         self.assertFalse(os.path.lexists(alias))
                 for name in ("validate", "validation-skills"):
                     self.assertTrue((f.skills / name).samefile(f.repo / name))
+
+    def test_retired_skills(self):
+        for original in ("repo", "unrelated", "live", "local"):
+            with self.subTest(original=original), fixture() as f:
+                f.skills.mkdir(parents=True)
+                for relative in ("recheck", "third-party-skills/grilling"):
+                    link = f.skills / Path(relative).name
+                    if original != "local":
+                        link.symlink_to((f.root if original == "unrelated" else f.repo) / relative)
+                    if original in ("local", "live"):
+                        link.resolve().mkdir(exist_ok=True)
+                        (link / "SKILL.md").write_text("Existing workflow\n")
+                if original == "repo":
+                    self.assert_install(f)
+                else:
+                    before = snapshot(f.skills)
+                    source = snapshot(f.repo)
+                    f.install()
+                    self.assertEqual(snapshot(f.repo), source)
+                    after = snapshot(f.skills)
+                    for path, value in before.items():
+                        self.assertEqual(after[path], value)
+
+    def test_missing_replacement_keeps_recheck(self):
+        with fixture() as f:
+            f.skills.mkdir(parents=True)
+            old = f.skills / "recheck"
+            old.symlink_to(f.repo / "recheck")
+            (f.repo / "inspect/SKILL.md").unlink()
+            f.install()
+            self.assertEqual(os.readlink(old), str(f.repo / "recheck"))
+
+    def test_missing_interview_aborts_before_writes(self):
+        with fixture() as f:
+            interview = f.repo / "third-party-skills/grilling/INTERVIEW.md"
+            interview.unlink()
+            before = snapshot(f.root)
+            result = f.install(check=False)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(str(interview), result.stderr)
+            self.assertEqual(snapshot(f.root), before)
 
     def test_occupied_links_abort_before_writes(self):
         for destination in ("home/.agents/skills/help", "fake linus/.agents/toolkit", "codex/rules/git.rules"):

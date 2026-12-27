@@ -1,4 +1,4 @@
 interface:
   display_name: "Inspect"
-  short_description: "Investigate reported issues and assess proposed fixes"
-  default_prompt: "Use $inspect to investigate this report, check the claims against the evidence, assess impact and recommend the smallest justified next step. Keep the investigation read-only."
+  short_description: "Assess issues, code, complexity and rule compliance"
+  default_prompt: "Use $inspect to assess this against the evidence and relevant rules, then recommend the smallest justified action."

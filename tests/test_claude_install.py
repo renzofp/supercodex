@@ -173,6 +173,23 @@ class ClaudeInstallTests(unittest.TestCase):
         with claude_fixture() as f:
             (f.repo / "third-party-skills/LICENSE").unlink()
             self.assertIn("LICENSE", self.assert_rejected(f))
+        with claude_fixture() as f:
+            (f.repo / "third-party-skills/grilling/INTERVIEW.md").unlink()
+            self.assertIn("INTERVIEW.md", self.assert_rejected(f))
+
+    def test_retired_skills_removed_on_update(self):
+        with claude_fixture() as f:
+            for name in ("recheck", "grilling"):
+                directory = f.repo / name
+                (directory / "agents").mkdir(parents=True)
+                (directory / "SKILL.md").write_text(f"---\nname: {name}\ndescription: Legacy skill\n---\n")
+                (directory / "agents/openai.yaml").write_text("{}\n")
+            install_claude(f)
+            for name in ("recheck", "grilling"):
+                self.assertTrue((f.plugin / "skills" / name / "SKILL.md").is_file())
+                (f.repo / name).rename(f.root / name)
+            install_claude(f)
+            self.assert_plugin(f)
 
     def test_update_and_checkout_move(self):
         with claude_fixture(profile="custom profile") as f:

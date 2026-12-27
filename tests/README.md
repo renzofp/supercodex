@@ -8,7 +8,7 @@ python3 -B tests/check_codex_runtime.py -v
 ```
 
 1. **Installer.** The first command uses standard-library Python, Bash and Git. Compare paths, contents and conflicts against the [fixed expectations](test_codex_install.py). Review a changed role before updating its pinned Git blob ID.
-2. **Fresh CLI.** The second command resolves `codex` on your PATH. Child processes use only `/usr/bin:/bin`, so use a native CLI if a wrapper needs Node elsewhere. Expect 17 enabled user skills in `skills/list`, the ten [automatic skills](../README.md#choose-a-skill) in the initial prompt, the policy pointer and all seven role names. Ignore bundled system skills. Check for CLI format changes before treating a mismatch as a regression.
+2. **Fresh CLI.** The second command resolves `codex` on your PATH. Child processes use only `/usr/bin:/bin`, so use a native CLI if a wrapper needs Node elsewhere. Expect 15 enabled user skills in `skills/list`, the nine [automatic skills](../README.md#choose-a-skill) in the initial prompt, the policy pointer and all seven role names. Ignore bundled system skills. Check for CLI format changes before treating a mismatch as a regression.
 3. **Live session.** When authorized, try the prompts below in fresh sessions. Launch a fresh task in each named role and check its response against source. Record the host, version, failures and substitutions. Discovery and generic fallback agents cannot establish a successful named launch.
 
 | Prompt | Expected result |
@@ -18,6 +18,20 @@ python3 -B tests/check_codex_runtime.py -v
 | `$help Who performs the manual scanner UI check?` | Recommends the main agent's `$validate` pass without opening a browser. |
 
 The WP-01 reference used Codex CLI `0.180.0-alpha.5.1` for isolated discovery. The three sample requests and seven named role launches ran separately in the Codex app. Repeat both parts after changes to discovery or delegation.
+
+## Workflow scenarios for authorized live checks
+
+Use a disposable target on either host. On Claude use `/supercodex:name`.
+Compare files and tool calls with the expected effects, including delegates.
+
+| Prompt or sequence | Expected result |
+| --- | --- |
+| `$help check` | Report available evidence and unknowns. Manual skills omitted from the automatic list alone warrant no missing warning. No repairs or host launches. |
+| Discuss a single proposed change, then send `$inspect` | Assess it without asking for the same context or auditing unrelated rules. Request compliance explicitly to check applicable rules and exceptions in scope. |
+| `$validate check` with an assertion but no recorded run | Distinguish coverage from a pass. No execution or writes. |
+| `$validation-skills check` with a stale guide | Identify the broken step from source. Preview alone inventories targets. |
+| Use `check`, then `refresh` on a map, spec, glossary, plan, review or app guide | First report drift without edits. Then preserve notes, intent and location. Only map refresh may create a missing target. |
+| `$grill-me` after discussing an idea | Use the internal interview and keep the spec in chat. No extra command required. |
 
 ## Claude Code
 
@@ -31,7 +45,7 @@ python3 -B tests/check_claude_runtime.py -v
 
 The [fixture](test_claude_pilot.py) copies the current workflows and policies into a disposable checkout. Its separate test project quotes and charges orders.
 
-The generator tests compare all 17 entries and seven roles with the Codex baseline, including the ten automatic and seven manual skills. They also check deterministic output, linked resources, arguments and rejected inputs. The [CLI check](check_claude_runtime.py) validates the plugin strictly and checks discovery via both `--plugin-dir` and an isolated personal configuration. Native `/context` must still work, with project, plugin and source files unchanged.
+The generator tests compare all 15 entries and seven roles with the Codex baseline, including the nine automatic and six manual skills. They also check deterministic output, linked resources, arguments and rejected inputs. The [CLI check](check_claude_runtime.py) validates the plugin strictly and checks discovery via both `--plugin-dir` and an isolated personal configuration. Native `/context` must still work, with project, plugin and source files unchanged.
 
 Discovery alone cannot prove that Claude follows a workflow. Verify these prompts in fresh authorized sessions in the example project.
 

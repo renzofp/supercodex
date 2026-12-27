@@ -1,7 +1,4 @@
----
-name: grilling
-description: Interview the user to stress-test a plan or design when explicitly requested, directly or through grill-me or grill-with-docs. Incidental mentions of grilling do not invoke this workflow.
----
+# Design interview
 
 Build an actionable specification. Map in-scope decisions and their prerequisites
 as a **design tree**.
@@ -37,5 +34,4 @@ facts from assumptions. Identify blockers and give each nonblocking unknown a sa
 assumption or follow-up.
 
 Ask the user to confirm the spec and revise as needed. Approval grants no additional
-execution permissions. Keep grill-me specs in chat. Save requested documentation in the
-project's authoritative location and link to it instead of duplicating it.
+execution permissions. Follow the calling skill's guidance on where to keep the spec.

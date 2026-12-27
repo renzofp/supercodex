@@ -1,5 +1,6 @@
 interface:
   display_name: "Grill with Docs"
-  short_description: "Grill a design and write its docs"
+  short_description: "Interview with design docs, or check or refresh a spec"
+  default_prompt: "Use $grill-with-docs to interview me about the current idea and maintain its design docs."
 policy:
   allow_implicit_invocation: false

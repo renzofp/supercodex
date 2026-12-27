@@ -8,6 +8,8 @@ description: Explain how existing code, business rules and workflows work. Use f
 Answer in chat by default, regardless of complexity. An explanation alone
 authorizes no file writes, tests or reproductions. Keep investigations read-only.
 
+Bare `$explain` explains the current subject or supplied material. Ask what to explain if neither identifies a target.
+
 ## Follow the question
 
 - **Who calls this?** Lead with direct callers, then indirect entry points.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Context"
-  short_description: "Get up to speed on a project or refresh its map"
+  short_description: "Get a project briefing, check its map or refresh it"
   default_prompt: "Use $context to get me up to speed on this project and show where its main workflows live."

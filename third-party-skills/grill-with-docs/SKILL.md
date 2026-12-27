@@ -1,15 +1,34 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+description: Interview the user on request while maintaining design docs, or check or refresh an existing spec.
 ---
 
-Read and apply both sibling skills: [grilling](../grilling/SKILL.md) for the interview
-and [domain-modeling](../domain-modeling/SKILL.md) for terminology and decisions. Load
-their instructions directly from these files; no dedicated Skill tool is required.
+# Grill with Docs
 
 Follow the active project's AGENTS.md, shared agreements, and delegation policy.
-Resolve skill references here and source/documentation paths in that project. Use its
-existing authoritative glossary or decision register; create files only where permitted.
-Link decisions rather than duplicate them. When both skills need the same
-`architect` investigation, share one read-only assignment. Keep user questions
-and documentation edits with the main agent. Handle simple cases directly.
+Keep questions and edits with the main agent. Share any read-only `architect`
+investigation across the interview and terminology work.
+
+## Interview
+
+`$grill-with-docs` alone interviews the user about the current idea. Follow the
+[design interview](../grilling/INTERVIEW.md) and apply
+[domain modeling](../domain-modeling/SKILL.md) as terms and decisions settle.
+Maintain relevant project design docs where permitted. Link to authoritative
+decisions instead of duplicating them.
+
+Use the project's designated spec location or the user's chosen destination.
+If neither is clear, ask where to save the spec and keep it in chat meanwhile.
+Distinguish drafts from approved specs and link to the saved document.
+
+## Existing spec
+
+For these modes, skip the interview and glossary edits. Compare the existing
+spec with agreed decisions, requirements and current implementation. Distinguish
+planned work from stale descriptions of current behavior.
+
+- `$grill-with-docs check` reports discrepancies, evidence and open questions
+  without editing.
+- `$grill-with-docs refresh` updates only the existing spec where evidence
+  supports the change. Preserve agreed intent. Ask before changing scope or
+  acceptance criteria, even if the code differs.

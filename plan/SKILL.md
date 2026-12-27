@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Create or revise an implementation plan for an agreed change. Work through technology and schema choices with the user, then sequence dependencies and define work packages.
+description: Plan an agreed change, check a plan for gaps or refresh it against current evidence. Work through technology and schema choices with the user, then sequence dependencies and define work packages.
 ---
 
 # Plan
@@ -8,6 +8,18 @@ description: Create or revise an implementation plan for an agreed change. Work 
 Use the current request and existing evidence. No prior skill is required.
 Limit writes to planning documents and any required handoff. Do not implement,
 run tests or reproductions, or start execution.
+
+- `$plan` produces an implementation plan for the agreed objective in this
+  conversation. If the objective is unclear, ask for it.
+- `$plan check` compares the existing plan with the objective, decisions,
+  current callers and completed work. Check dependencies, acceptance coverage
+  and proposed verification. Report drift, gaps and evidence in chat, then
+  stop without writing, interviewing or seeking approval.
+- `$plan refresh` reconciles the existing plan in place using the revision
+  and approval steps below. Keep approvals scoped to unchanged decisions.
+
+For check or refresh, use the matching plan in the project or conversation.
+If missing, report the gap and suggest `$plan`. Do not create a replacement.
 
 ## Ground the approach
 
@@ -79,13 +91,15 @@ each agreed outcome has a verification step and dependencies can be met in order
 ## Save and present
 
 Honor explicit save, destination and chat-only instructions first. Chat-only
-means no file writes. Otherwise keep small plans in chat and automatically
-save substantial plans in the active project, even while awaiting approval.
+means no file writes. On refresh, keep a conversation plan in chat and update
+a saved plan at its existing path, regardless of size.
 
-Refresh the same plan in place when saving revisions. For new plans use the
-project's established planning location or fall back to
-`.supercodex/plans/<task-slug>.md` under the project root. Avoid unrelated
-file collisions. If writing is prohibited or fails, give the plan in chat
+For new plans only, keep small plans in chat and automatically save substantial
+plans in the active project, even while awaiting approval. Use the project's
+established planning location or fall back to `.supercodex/plans/<task-slug>.md`
+under the project root. Avoid unrelated file collisions.
+
+If writing is prohibited or fails, give the plan in chat
 and state why it was not saved. Keep execution progress in the
 [living handoff](../instructions/working-agreements.md#living-handoffs).
 

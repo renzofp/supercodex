@@ -4,7 +4,9 @@ One set of skills and specialist roles for Codex and Claude Code. Use either hos
 
 [Installation](#installation) · [Existing projects](#existing-projects) · [Workflow cheat sheet](#workflow-cheat-sheet) · [Skill catalog](#choose-a-skill)
 
-![Feature workflow. Choose an idea with $suggest, approve the spec with $grill-with-docs and the plan with $plan. Authorize $attack for each package, run $validate and ask $review to include uncommitted changes. Run $validate on the full feature at the end. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $recheck if rules change.](assets/feature-workflow.svg)
+Start with `$help` to choose a workflow or `$help check` to inspect your installation.
+For everyday questions use `$explain` to trace behavior, `$inspect` to judge a claim
+or check rules, and `$suggest` to decide what to do next.
 
 ## Installation
 
@@ -18,6 +20,13 @@ On macOS or Linux, run either command from a trusted Supercodex checkout, or run
 Examples below use Codex syntax. On Claude Code, replace `$` with `/supercodex:` in workflow commands, keeping the arguments. For example, `$context refresh` becomes `/supercodex:context refresh`. Native `/context` still shows Claude's context usage.
 
 Both hosts read the same workflow files. Edits to workflow bodies and shared policies take effect in a fresh session. Reinstall after changes to role definitions or the skill list. Keep one coordinator per task when switching hosts. Read the project's handoff and recheck permissions before resuming.
+
+**Upgrading to 15 skills.** Rerun the install command for each host you use.
+`$inspect` now handles the former `$recheck` workflow. Use `$grill-me` or
+`$grill-with-docs` for the [shared interview](third-party-skills/grilling/INTERVIEW.md).
+The former `$grilling` command is now an internal guide. Codex retires matching obsolete
+links after installing replacements. Claude regenerates the command list.
+Open a fresh session and run `$help check` or `/supercodex:help check`.
 
 ### Claude Code
 
@@ -41,7 +50,7 @@ and restart Codex.
 
 ## Existing projects
 
-![Use $context for a briefing or $context refresh to save the project map. Choose $explain to trace behavior, $inspect to assess a bug report or $recheck to compare code with current rules. For an authorized fix, use $attack then $validate. Create missing app guides with $validation-skills or update them with $validation-skills refresh. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $recheck if rules change.](assets/existing-project-workflow.svg)
+![Use $context for a briefing or $context refresh to save the project map. Choose $explain to trace behavior, $inspect to assess a bug report or compare code with current rules. For an authorized fix, use $attack then $validate. Create missing app guides with $validation-skills or update them with $validation-skills refresh. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $inspect if rules change.](assets/existing-project-workflow.svg)
 
 ### First use in a project (optional)
 
@@ -56,67 +65,74 @@ Either host can get oriented without a map. Creating or updating one requires an
 
 ## Workflow cheat sheet
 
-Start with your task, even in a fresh chat. Skills read the project's
-[map](#what-gets-saved) automatically if it exists. Send one prompt at a time
-and skip unnecessary steps.
+Send one command at a time. A bare command uses the current conversation,
+supplied material and active project. If a necessary target is unclear, expect
+a focused question. Prior discussion alone never authorizes extra work.
 
-| Goal | Suggested sequence |
+- **Default** performs the task in the catalog below.
+- **`check`** assesses current evidence and reports gaps and recommended
+  changes in chat. No file writes, tests, reproductions or repairs.
+- **`refresh`** updates the existing document or guide in place. It preserves
+  human notes and decisions. Only `$context refresh` also creates a missing map.
+
+Use these operations only where listed. Keep any target after the operation,
+as in `$plan check WP-02` or `/supercodex:plan check WP-02`.
+
+| Goal | Example |
 | --- | --- |
-| Learn Supercodex or choose a workflow | `$help` for an overview, `$help I want to build a new feature` for a sequence, or `$help What should I use now?` to continue this chat |
-| Get a read-only briefing in chat | Run `$context` when joining a project, returning after a break or checking the assistant's understanding. For a narrower briefing, try `$context Focus on how orders reach the warehouse.` |
-| Save a project map for future chats | Run `$context refresh` [once per project](#first-use-in-a-project-optional) and again when the map is stale. |
-| Understand existing behaviour | `$explain` |
-| Check code against current project rules | `$recheck` for a read-only comparison, including after a rule changes. |
-| Prepare [app validation guides](#project-validation) | Use `$validation-skills` for missing guides or `$validation-skills refresh` for existing ones. |
-| Decide what to work on next | `$suggest` → choose a task → `$plan` if needed |
-| Review ideas from this chat | `$suggest` → decide what to pursue, defer or drop. Use `$inspect` for a disputed bug or fix. |
-| Fix a bug or assess Copilot comments | `$inspect` → agree on findings and fix → `$attack` → `$validate` |
-| Design a feature | `$grill-me` or `$grill-with-docs` → approve spec → `$plan` if needed → confirm open design choices → approve plan |
-| Build a large feature | For each approved package, run `$attack` → `$validate` → `$review`. Validate the integrated workflows at the end. |
-| Work unattended | Agree on scope and acceptance criteria → `$overnight` → `$review` |
-| Check existing work | `$validate` for behaviour or `$review` for an IDE walkthrough. Use `$inspect` for disputed findings. |
-| Prevent recurring mistakes | `$correct` → approve any changes → `$recheck` if rules changed |
+| Understand behavior or assess a report | `$explain Who calls this endpoint?` or `$inspect Is this screenshot evidence of a bug?` |
+| Audit changed rules | `$inspect Check this implementation against the updated project rules.` |
+| Check a saved map before updating | `$context check` → `$context refresh` |
+| Choose and design a feature | `$suggest` → choose an idea → `$grill-me` or `$grill-with-docs` → approve the spec |
+| Revisit a plan | `$plan check` → resolve open decisions → `$plan refresh` |
+| Implement a fix | `$inspect` → agree on a fix → `$attack` → `$validate` |
+| Work unattended | Agree on scope and acceptance criteria → `$overnight` → optional `$review` |
+| Check coverage before running tests | `$validate check` → `$validate` |
+| Maintain app guides | `$validation-skills check` → `$validation-skills refresh` |
+| Prevent repeated assistant mistakes | `$correct` → approve any edits → `$inspect` for affected rules |
 
+### Large feature example
+
+![Feature workflow. Choose an idea with $suggest, approve the spec with $grill-with-docs and the plan with $plan. Authorize $attack for each package, run $validate and ask $review to include uncommitted changes. Run $validate on the full feature at the end. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $inspect if rules change.](assets/feature-workflow.svg)
+
+Skip unnecessary steps. Verify the integrated workflow after the last package.
 **Approving a spec, design or plan doesn't authorize implementation.** Specify the scope separately.
 
 ```text
 $plan Break the approved redesign into work packages.
 $plan Revise WP-02 to preserve the existing API contract.
 $attack Implement WP-01 only.
-$validate Check that paging returns each result once, including after reload.
+$validate Run the paging tests and verify each result appears once after reload.
 $review Include my uncommitted changes.
 ```
 
 ## Choose a skill
 
-Both hosts can automatically select `$help`, `$context`, `$suggest`, `$explain`, `$inspect`,
-`$plan`, `$review`, `$recheck`, `$correct` and `$domain-modeling`. Invoke the others by name.
+Both hosts support 15 public skills. Nine allow automatic selection.
+The six marked **explicit** require a direct request. A command can be
+installed even when it is absent from the automatic list.
 
-Every skill [checks the map](instructions/working-agreements.md#project-documentation)
-before working on a project, even for small tasks. Skills in the same chat
-reuse an unchanged map. A general question like bare `$help` needs no project.
-Both hosts can use `$context` silently when substantial work needs more background.
-Run `$context` yourself for a briefing.
+| Skill | Default when invoked alone | `check` assesses | `refresh` updates |
+| --- | --- | --- | --- |
+| [`$help`](help/SKILL.md) | Introduce common tasks or recommend the next prompt in this chat | Installation and discovery | — |
+| [`$context`](context/SKILL.md) | Brief me on the current project or focus | Project map accuracy and gaps | Project map, creating it if missing |
+| [`$explain`](explain/SKILL.md) | Explain the current subject, callers and data flow | — | — |
+| [`$inspect`](inspect/SKILL.md) | Assess the current subject, impact and relevant rules read-only. Ask for a compliance audit to check every applicable rule in scope. | — | — |
+| [`$suggest`](suggest/SKILL.md) | Evaluate current ideas or recommend the next worthwhile step | — | — |
+| [`$grill-me`](third-party-skills/grill-me/SKILL.md) **explicit** | Interview me about the current idea and agree on a spec in chat | — | — |
+| [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) **explicit** | Interview me and maintain design documentation | Existing spec against decisions and requirements | Existing spec |
+| [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Resolve project terminology and record agreed terms and decisions | Glossary and decision consistency | Existing terms and decision records |
+| [`$plan`](plan/SKILL.md) | Resolve technical choices and plan the agreed objective in verifiable packages | Dependencies, progress, requirements and gaps | Existing plan, preserving stable IDs |
+| [`$attack`](attack/SKILL.md) **explicit** | Implement the authorized task with independent reviews and unit tests | — | — |
+| [`$validate`](validate/SKILL.md) **explicit** | Verify current work against requirements, including applicable live checks | Coverage and available results without execution | — |
+| [`$overnight`](overnight/SKILL.md) **explicit** | Start or resume agreed implementation and validation unattended, with one correction round across resumes | — | — |
+| [`$review`](review/SKILL.md) | Write a human IDE walkthrough of the current change | Guide accuracy and topics to reopen | Existing review guide |
+| [`$correct`](third-party-skills/correct/SKILL.md) | Investigate the latest assistant mistake and propose prevention. Wait for approval before edits. | — | — |
+| [`$validation-skills`](validation-skills/SKILL.md) **explicit** | Create missing validation guides for the current app | Guide accuracy and workflow coverage | Existing guides and feature maps |
 
-| Skill | When to use it |
-| --- | --- |
-| [`$help`](help/SKILL.md) | Choose between skills, see approval points and get copyable prompts. Read-only. Use `$suggest` to decide which work is worth doing. |
-| [`$context`](context/SKILL.md) | “How does this project fit together?” Check the architecture, main workflows and current state against the code. Name a project when working from a parent folder. |
-| [`$explain`](explain/SKILL.md) | “What calls this endpoint?” Trace callers, data flow, rules and downstream effects across systems. Save docs only on explicit request. |
-| [`$suggest`](suggest/SKILL.md) | “What should we tackle before the beta?” or “Which ideas from this chat are worth doing?” Check the evidence read-only, challenge assumptions and recommend what to do next, if anything. |
-| [`$inspect`](inspect/SKILL.md) | “Is this a bug?” Investigate a report or proposed fix read-only. Get a verdict, evidence, impact and recommended action. |
-| [`$grill-me`](third-party-skills/grill-me/SKILL.md) | Challenge an idea and agree on scope, scenarios and acceptance criteria in chat. |
-| [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) | Run the same interview while recording project terminology and significant decisions. |
-| [`$grilling`](third-party-skills/grilling/SKILL.md) | Shared interview and spec approval process behind both skills. Rarely needed directly. |
-| [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Resolve ambiguous terms against code and maintain glossaries and architecture decision records. |
-| [`$plan`](plan/SKILL.md) | Work through open technical choices in rounds. Review and revise the stack, tables, columns, constraints and relationships before finalizing dependent work packages. |
-| [`$attack`](attack/SKILL.md) | Implement agreed scope with specialists, independent correctness and complexity reviews, and unit tests. Leave browser checks to validation. |
-| [`$validate`](validate/SKILL.md) | Check requirements and branch attribution with unit tests, Playwright and manual browser checks where applicable. May edit tests and test helpers only. |
-| [`$overnight`](overnight/SKILL.md) | Run `$attack` and `$validate` unattended. Defer unresolved decisions. Allow one correction and revalidation round, even across resumes. |
-| [`$review`](review/SKILL.md) | Prepare a human review guide with prioritized diffs, callers, side effects and an IDE checklist. Runs no tests. |
-| [`$recheck`](recheck/SKILL.md) | Compare existing code against current rules. Separate bugs from convention violations without edits or tests. |
-| [`$correct`](third-party-skills/correct/SKILL.md) | Investigate a correction, recurring mistakes or conflicting instructions. Propose prevention and wait for approval before editing. |
-| [`$validation-skills`](validation-skills/SKILL.md) | Create missing [validation guides](#project-validation) by default or check and update existing guides with `refresh`. |
+Skills [check the project map](instructions/working-agreements.md#project-documentation)
+if present and reuse it while unchanged. Explicit `$context` gives a briefing.
+General help needs no project.
 
 ## What gets saved
 
@@ -126,13 +142,21 @@ Run `$context` yourself for a briefing.
   Keep essential information even if the map runs longer. Never pad a shorter
   map. Plain `$context` is read-only. Skills verify relevant claims against
   current files before relying on them.
-- **Plans.** Small plans stay in chat. Substantial plans save automatically in the
+- **Plans.** New small plans stay in chat. New substantial plans save automatically in the
   project's planning location or `.supercodex/plans/<task-slug>.md`. Say “chat only”
-  or specify a path to override. Revisions preserve unaffected package IDs.
-- **Reviews.** `$review against main` compares committed changes from the merge base
-  to the branch tip. Request local changes explicitly. Open `<branch-slug>.md` in
+  or specify a path to override. Refresh preserves the current location and unaffected package IDs.
+- **Reviews.** `$review against main` compares changes from the merge base
+  to the branch tip. For committed changes only, say so explicitly.
+  By default the guide also covers identifiable local changes from the active
+  task. Request other local changes explicitly. Open `<branch-slug>.md` in
   the project root alongside your diff. `$review since last review` keeps notes
   and reopens affected items.
+- **Design docs.** `$grill-me` keeps the spec in chat. `$grill-with-docs`
+  uses the project's spec location or asks where to save it. Domain modeling
+  uses the project's glossary and decision register.
+- **Verification.** `$validate` may add tests, fixtures or test helpers, never
+  product fixes. Use `$validate existing tests only` to run just existing tests.
+  App guides live in the project as described below.
 - **Progress.** The coordinator maintains one [living handoff](instructions/working-agreements.md#living-handoffs)
   for each overnight run or substantial task that's costly to resume.
   It records progress, checks, blockers and the next authorized action.
@@ -143,7 +167,8 @@ Check project maps, plans and review guides before staging. Only the Codex insta
 
 `$validation-skills` defaults to `create` for one app and skips existing guides.
 `refresh` checks existing guides and feature maps, corrects stale steps, adds
-missing coverage and flags possible app regressions. Preview is read-only.
+missing coverage and flags possible app regressions.
+Use `check` for an evidence-based assessment. Preview lists targets only.
 Batch writes wait for your selection, even when you request all apps.
 
 ```text
@@ -185,8 +210,8 @@ Edit roles here. Linked roles may appear in Codex but fail to launch. The instal
 replaces links to these definitions, adopts identical copies and uses hashes in
 `$CODEX_HOME/.supercodex-agents` to refresh unchanged copies. On conflict, compare
 files, merge wanted edits into Supercodex, move the conflicting file aside and rerun.
-After renames, the installer retires only known broken `verify` and
-`create-validation-skill` links once their replacements are installed.
+After renames, the installer retires only known obsolete `verify`, `create-validation-skill`,
+`recheck` and `grilling` links once their replacements are installed.
 
 The installer respects `core.excludesFile`, falling back to
 `$XDG_CONFIG_HOME/git/ignore` or `~/.config/git/ignore`. Setting the file to
@@ -238,7 +263,7 @@ codex execpolicy check --rules rules/git.rules -- git push origin main
 © 2026 Lauren Tan, [MIT](third-party-skills/correct/LICENSE).
 It separates investigation from approved changes and leaves lint and CI setup to the project.
 
-The four interview and domain skills adapt [Matt Pocock’s work](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills),
-© 2026 Matt Pocock, [MIT](third-party-skills/LICENSE). They use sibling skills,
+The interview and domain workflows, including the internal guide, adapt [Matt Pocock’s work](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills),
+© 2026 Matt Pocock, [MIT](third-party-skills/LICENSE). They use relative references,
 explicit spec approval and project documentation paths. The three original
 [import hashes](third-party-skills/skills-lock.json) predate customization.

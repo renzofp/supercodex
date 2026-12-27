@@ -1,16 +1,33 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Resolve project terminology, maintain glossaries and architecture decision records, or check or refresh existing terms and decisions.
 ---
 
 # Domain Modeling
 
-Sharpen the domain model through terminology challenges and edge cases. Record terms and
-decisions as they settle. Reading a glossary alone does not invoke this skill.
+`$domain-modeling` alone resolves terminology in the current discussion. Record
+terms and decisions as they settle. For implicit terminology questions, answer
+in chat unless documentation was requested. Reading a glossary alone does not
+invoke this skill.
 
 Read the active project's AGENTS.md and shared agreements. Resolve skill references here
 and source/documentation paths in that project. Use its existing authoritative
 documentation.
+
+## Existing terms and decisions
+
+For `check` and `refresh`, limit work to existing glossary entries and decision
+records. Compare them with agreed definitions, decisions and actual usage in
+code and docs. Implementation differences alone cannot establish changed intent.
+
+- `$domain-modeling check` reports inconsistencies, evidence and unresolved
+  questions without editing.
+- `$domain-modeling refresh` corrects outdated facts, references and wording
+  only where evidence supports the edit. Preserve decision history and ask
+  before changing agreed meaning or intent.
+
+Stop after the requested mode. File creation and inline recording below apply
+only to the default workflow.
 
 ## File structure
 

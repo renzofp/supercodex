@@ -165,7 +165,7 @@ def render(source_root: Path, adaptations: Iterable[str]):
     for resource in (
         "README.md", "instructions/worktrees.md", "third-party-skills/LICENSE",
         "third-party-skills/correct/LICENSE", "third-party-skills/domain-modeling/ADR-FORMAT.md",
-        "third-party-skills/domain-modeling/GLOSSARY-FORMAT.md",
+        "third-party-skills/domain-modeling/GLOSSARY-FORMAT.md", "third-party-skills/grilling/INTERVIEW.md",
     ):
         source(root, resource)
     manifest = {

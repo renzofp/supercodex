@@ -1,6 +1,6 @@
 ---
 name: validation-skills
-description: Create missing app validation skills and feature maps by default, or refresh existing guides. Supports read-only previews and explicit batches.
+description: Create missing app validation guides by default, check workflow coverage or refresh existing guides. Supports inventory previews and explicit batches.
 ---
 
 # Validation skills
@@ -8,11 +8,12 @@ description: Create missing app validation skills and feature maps by default, o
 ## Choose the operation
 
 - `$validation-skills` or `$validation-skills create` creates missing guides only. Skip existing guides.
-- `$validation-skills refresh` checks and updates existing guides and maps. Skip missing guides and recommend `create`.
+- `$validation-skills check` investigates coverage and drift read-only. Report missing guides, unsupported steps, broken links, workflow gaps and evidence per app in chat. Stop before writing.
+- `$validation-skills refresh` reconciles existing guides and maps with current evidence. Skip missing guides and recommend `create`.
 
 Target one app unless the user explicitly requests multiple apps or all apps under a folder. Respect exclusions and clarify ambiguous targets. A parent folder alone never implies a batch.
 
-For either operation, a preview, dry run or no-write request stops after read-only inventory. Never write files (including handoffs), run project code, launch apps or smoke-check during inventory.
+A preview or dry run stops after inventory. Treat a no-write limit on create or refresh as a preview. A read-only check continues through investigation. During inventory and check, never write files (including handoffs), run project code, launch apps, run tests or reproductions, or smoke-check.
 
 ## Inventory for previews and batches
 
@@ -20,7 +21,9 @@ For either operation, a preview, dry run or no-write request stops after read-on
 2. Confirm runnable apps from manifests, launch tasks and entry points. A manifest alone is insufficient. Apply the target checks below before reading guides. Block all apps affected by ambiguous ownership, escaping paths or conflicting output names.
 3. Group a numbered list by repository with each eligible app, guide path and requested action. Report skipped and blocked targets separately with reasons and coverage gaps.
 
-## Select a batch
+## Select a batch for writes
+
+For a batch check, investigate all eligible apps in the requested scope after inventory. Selection is required only for batch writes.
 
 Recommend a selection with a brief reason. Wait for explicit selection even if the initial request says “all”. Accept numbers, unambiguous names, all eligible apps, new guides only or cancel. If input is unavailable, return the preview and stop.
 
@@ -42,9 +45,9 @@ Follow project instructions and permissions. Resolve the app's real repository r
 - Verify setup against task definitions, entry points, runtime configuration, fixtures and focused tests. Identify the working directory, dependencies, safe local mode, readiness signal and interaction tools.
 - Trace requested workflows through implementation to observable results. Group by goal across layers. On `create` only, if no workflows are specified, pick a few central user goals from navigation, routes or public commands.
 - Cite repository-relative paths and symbols. Separate source-derived instructions from observations. Identify missing evidence. Never guess commands, ports, accounts or outcomes. Use variable names and synthetic examples only. Exclude secrets, private data and machine-specific paths.
-- Smoke-check a documented local path only when safe, available, authorized and isolated. Inspect side effects first, bound the wait and clean up only resources you created. Neither operation grants permission to install, migrate, contact external services or mutate shared data.
+- On create or refresh, smoke-check a documented local path only when safe, available, authorized and isolated. Inspect side effects first, bound the wait and clean up only resources you created. No operation grants permission to install, migrate, contact external services or mutate shared data.
 
-On `refresh`, compare the guide and maps against current requirements, implementation, tests and all user-facing navigation, routes and commands in scope. Identify missing, changed or removed workflows and broken steps or links. Update instructions and coverage only where evidence supports the change. Flag conflicting evidence, unclear expectations or possible regressions and preserve the affected expectations.
+On `check` and `refresh`, compare the guide and maps against current requirements, implementation, test source and all user-facing navigation, routes and commands in scope. Identify missing, changed or removed workflows and broken steps or links. Flag conflicting evidence, unclear expectations or possible regressions and preserve the affected expectations. Only `refresh` updates existing instructions and coverage, and only where evidence supports the change.
 
 ## Write the local skill
 

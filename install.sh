@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 repo=$(cd "$(dirname "$0")" && pwd -L)
-third_party_skills=(correct domain-modeling grill-me grill-with-docs grilling)
+third_party_skills=(correct domain-modeling grill-me grill-with-docs)
 for arg in "$@"; do
     if [[ "$arg" == --claude ]]; then
         if (( $# != 1 )); then
@@ -49,8 +49,8 @@ if [[ -n "$linus" ]]; then
     [[ -f "$linus/docs/agents/working-agreements.md" ]] || fail "Unexpected Linus checkout: $linus"
 fi
 
-for file in LICENSE correct/LICENSE domain-modeling/ADR-FORMAT.md domain-modeling/GLOSSARY-FORMAT.md; do
-    [[ -s "$third_party/$file" ]] || fail "Missing $third_party/$file"
+for file in LICENSE correct/LICENSE grilling/INTERVIEW.md domain-modeling/ADR-FORMAT.md domain-modeling/GLOSSARY-FORMAT.md; do
+    [[ -f "$third_party/$file" && -s "$third_party/$file" ]] || fail "Missing $third_party/$file"
 done
 for name in "${third_party_skills[@]}"; do
     for file in SKILL.md agents/openai.yaml; do
@@ -193,10 +193,17 @@ if [[ -L "$old" && ! -e "$old/SKILL.md" && "$HOME/.agents/skills/validate" -ef "
         "$repo/verify"|"$HOME/projectsplus/skills/verify") unlink "$old" ;;
     esac
 fi
-old="$HOME/.agents/skills/create-validation-skill"
-replacement="$repo/validation-skills"
-if [[ -L "$old" && ! -e "$old/SKILL.md" && "$(readlink -n "$old" && printf /)" == "$repo/create-validation-skill/" &&
-      -f "$replacement/SKILL.md" && -s "$replacement/SKILL.md" &&
-      "$HOME/.agents/skills/validation-skills" -ef "$replacement" ]]; then
+retire_skill_link() {
+    local old="$HOME/.agents/skills/${1##*/}" source="$1" replacement
+    shift
+    [[ -L "$old" && ! -e "$old/SKILL.md" && ! -L "$old/SKILL.md" &&
+       "$(readlink -n "$old" && printf /)" == "$source/" ]] || return 0
+    for replacement in "$@"; do
+        [[ -f "$replacement/SKILL.md" && -s "$replacement/SKILL.md" &&
+           "$HOME/.agents/skills/${replacement##*/}" -ef "$replacement" ]] || return 0
+    done
     unlink "$old"
-fi
+}
+retire_skill_link "$repo/create-validation-skill" "$repo/validation-skills"
+retire_skill_link "$repo/recheck" "$repo/inspect"
+retire_skill_link "$third_party/grilling" "$third_party/grill-me" "$third_party/grill-with-docs"

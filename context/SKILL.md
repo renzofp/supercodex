@@ -1,6 +1,6 @@
 ---
 name: context
-description: Get up to speed on a project's purpose, architecture, workflows and current state, or maintain its project map. Use for project orientation in a fresh or returning chat. Leave questions about a specific caller or rule to $explain.
+description: Brief the user on the current project or focus, check its map for drift, or refresh the map. Leave questions about a specific caller or rule to $explain.
 ---
 
 # Project context
@@ -9,10 +9,16 @@ Resolve the target from the request, conversation and working directory. In a
 workspace with several projects, ask which one if the target is unclear. Apply
 its instructions and resolve project paths from its root.
 
-**`$context` is read-only.** A project name or focus narrows the briefing.
-Only `$context refresh` or an explicit request to save or update the project map
-authorizes writing it. Respect read-only requests even during a refresh.
-Neither mode starts services, runs tests or resumes work from a handoff.
+- `$context` gives a read-only briefing on the current project. Use the active
+  focus or a requested topic to narrow it.
+- `$context check` compares the map with current files. Report stale claims,
+  broken links, missing workflows or boundaries and supporting evidence in
+  chat. If the map is missing, identify the main gaps a new map would fill.
+  Stop without writing.
+- `$context refresh` or an explicit request to save or update the map permits
+  creating or updating it. Honor read-only limits.
+
+Never start services, run tests or reproductions, or resume work from a handoff.
 
 ## Get oriented
 
@@ -27,7 +33,7 @@ boundaries. Follow the project's search rules and stop when you can explain how
 the parts fit together. Flag stale guidance, planned features and gaps in the
 evidence. Local code alone cannot establish what is deployed.
 
-Give a short briefing with the project's purpose, current state, key components,
+For a briefing, cover the project's purpose, current state, key components,
 critical rules and where to start reading for the requested focus. Link decisive
 files and symbols. If orientation prepares another requested task, carry the
 context into that task and surface only what affects it.

@@ -1,17 +1,25 @@
 ---
 name: review
-description: Create or refresh a Markdown reading guide for a human reviewing a PR, branch or diff in an IDE. Use for a walkthrough of what changed, before-and-after code, caller impact, potential side effects and where to focus review time.
+description: Create, check or refresh a Markdown guide for reviewing a change in an IDE. Use when the user wants a guide to the diff, caller impact, side effects and where to focus review time.
 ---
 
 # Review
 
 Help a human understand the change alongside the full IDE diff. Prioritize decisions that deserve scrutiny even when the code is correct. Review priority is independent of defect severity and merge readiness.
 
-Inspect read-only except for the requested guide. Respect project restrictions. Leave source, Git state, ignore rules and external systems untouched. Do not run tests or publish a review.
+Inspect read-only except for the requested guide. Respect project restrictions. Leave source, Git state, ignore rules and external systems untouched. Do not run tests or reproductions or publish a review.
+
+- `$review` generates the IDE guide. In implicit use, write only when the user requests a guide. Answer questions and requests for findings alone in chat.
+- `$review check` checks the guide against the current diff, callers and contracts. Report omitted changes, stale excerpts or links, misplaced priorities and topics that need reopening, with evidence in chat. Stop without writing or changing review progress.
+- `$review refresh` updates the matching guide as described below.
+
+For check and refresh, locate the existing guide before choosing the comparison. Use the specified or previously established path, otherwise look in the project root and legacy `.supercodex/reviews/` directory. If no matching guide exists, report the gap and suggest `$review`. Stop without creating a guide.
 
 ## Establish the comparison
 
-Use the requested target and base, otherwise the current branch and its known PR target, then local `develop` or `main`. For Git branches compare the merge base to the reviewed tip (`git diff base...HEAD`). Keep unrelated working changes out. Identify any explicitly included local changes separately. If Git is unavailable or prohibited, use supplied evidence and state limits. Ask only if the target or comparison remains ambiguous.
+Honor explicit scope first, including supplied diffs, PRs, ranges, committed-only or local changes. For check and refresh, retain the guide's comparison scope unless the user changes it. When no scope is set, use the current branch and its known PR target, then local `develop` or `main`. For Git branches compare the merge base to the reviewed tip (`git diff base...HEAD` when reviewing HEAD). If Git is unavailable or prohibited, use supplied evidence and state limits. Ask only if the target or comparison remains ambiguous.
+
+For the default comparison, include uncommitted changes attributable to the active task in this conversation, including staged, unstaged and new files. Separate them from committed changes. Use the conversation and current content to establish attribution down to individual hunks in mixed files. Exclude unrelated or uncertain changes and flag material uncertainty. Without attributable work, use committed changes only.
 
 Record repository, branch, base ref, comparison commit and reviewed tip with resolvable IDs. Give file count and additions/deletions split by production and tests where available. Read any previous guide before writing.
 
@@ -35,10 +43,12 @@ Finish with what can be skimmed and why, plus material gaps. Avoid reproducing t
 
 ## Save and refresh
 
-Save `<branch-slug>.md` directly in the target project's root unless the user specifies another path. Sanitize the branch into a single filename and check for collisions. Never overwrite an unrelated file. Flag an unignored output. If writing is prohibited, provide the guide in chat.
+For `$review refresh`, update the existing file in place, including a legacy guide. Move it only on explicit request and rebase relative links if the location changes.
 
-Refresh the guide at the destination. If it is absent, use a matching legacy guide in `.supercodex/reviews/` as the starting point, rebase relative links for the new location and leave the original intact.
+For bare `$review`, save `<branch-slug>.md` directly in the target project's root unless the user specifies another path. Sanitize the branch into a single filename. If the destination is absent, use a matching legacy guide as the starting point, rebase relative links and leave the original intact.
 
-On reruns compare the prior tip with the current tip and check for base changes. For `since last review`, lead with the delta and refresh affected sections in place. Preserve human notes and checked items for unchanged behavior. Reopen affected topics when callers, dependencies, contracts or implementation change and explain why. Label removed topics and keep their notes. Never mark an item reviewed on the human's behalf. If history or a prior snapshot is missing, state the gap and use a full comparison. Preserve uncertain progress as needing confirmation.
+Check for collisions and never overwrite an unrelated file. Flag an unignored output. If writing is prohibited, provide the guide in chat.
+
+On reruns compare the prior tip with the current tip, check for base changes and reassess included local edits even if the tip is unchanged. For `since last review`, lead with the delta and refresh affected sections in place. Preserve human notes and checked items for unchanged behavior. Reopen affected topics when callers, dependencies, contracts or implementation change and explain why. Label removed topics and keep their notes. Never mark an item reviewed on the human's behalf. If history or a prior snapshot is missing, state the gap and use a full comparison. Preserve uncertain progress as needing confirmation.
 
 In chat link the guide, name the first places to read and mention significant reopened items or limitations. Keep the walkthrough in the file.
