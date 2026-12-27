@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Use only when explicitly invoked to investigate a correction, audit recurring mistakes, or simplify ineffective instructions.
+description: Investigate why an assistant mistake happened, identify recurring mistakes, or simplify ineffective instructions. Use for diagnosis and prevention, not routine requests to revise an answer.
 ---
 
 # Correct

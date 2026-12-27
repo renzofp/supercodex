@@ -225,7 +225,7 @@ class ClaudePilotTests(unittest.TestCase):
 
     def test_reject_duplicate_invocation_policy_before_writing(self):
         with pilot() as (f, target, plugin):
-            settings = f.repo / "inspect/agents/openai.yaml"
+            settings = f.repo / "attack/agents/openai.yaml"
             original = settings.read_text()
             for prefix in ("", "policy:\n"):
                 with self.subTest(prefix=prefix):

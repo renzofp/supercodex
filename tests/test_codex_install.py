@@ -9,10 +9,12 @@ from pathlib import Path
 
 
 SOURCE = Path(__file__).resolve().parents[1]
-AUTOMATIC = {"context", "domain-modeling", "explain", "plan", "recheck", "review", "suggest"}
+AUTOMATIC = {
+    "context", "correct", "domain-modeling", "explain", "help",
+    "inspect", "plan", "recheck", "review", "suggest",
+}
 MANUAL = {
-    "attack", "correct", "grill-me", "grill-with-docs", "grilling", "help",
-    "inspect", "overnight", "validate", "validation-skills",
+    "attack", "grill-me", "grill-with-docs", "grilling", "overnight", "validate", "validation-skills",
 }
 ADAPTATIONS = {"correct", "domain-modeling", "grill-me", "grill-with-docs", "grilling"}
 ROLES = {

@@ -1,6 +1,6 @@
 ---
 name: help
-description: Explain how to use Supercodex, compare skills, or recommend a workflow or next prompt based on the current conversation. Use only when explicitly invoked.
+description: Answer questions about using Supercodex, comparing its skills, or choosing a Supercodex workflow or next prompt.
 ---
 
 # Supercodex help

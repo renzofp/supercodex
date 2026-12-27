@@ -89,8 +89,8 @@ $review Include my uncommitted changes.
 
 ## Choose a skill
 
-Both hosts can select `$context`, `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
-automatically. Invoke the others by name.
+Both hosts can automatically select `$help`, `$context`, `$suggest`, `$explain`, `$inspect`,
+`$plan`, `$review`, `$recheck`, `$correct` and `$domain-modeling`. Invoke the others by name.
 
 Every skill [checks the map](instructions/working-agreements.md#project-documentation)
 before working on a project, even for small tasks. Skills in the same chat

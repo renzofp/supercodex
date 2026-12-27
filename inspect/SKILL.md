@@ -32,6 +32,7 @@ If a role is unavailable, investigate directly or give a generic agent the same 
 
 - **Comment or screenshots** — Check whether symptoms share a mechanism. Trace what each displayed value measures before linking them.
 - **Code review** — Find a reachable input through a real caller. Check existing safeguards and whether the suggested change masks errors or breaks other callers.
+- **Simplification** — Challenge additions against the original requirements. Identify unnecessary code, duplication, speculative abstractions and opportunities to reuse existing functionality. Consider what can be removed entirely. Recommend the smallest maintainable implementation that preserves required behaviour, correctness, readability and meaningful test coverage.
 - **Tickets** — Compare actual behaviour with documented requirements. Flag ambiguity in intended behaviour.
 - **Logs or exceptions** — Follow the failing value back to where it first became invalid. Distinguish the trigger from the failure site.
 - **Performance** — Compare equivalent workloads and timings. Separate measured costs from suspected bottlenecks.

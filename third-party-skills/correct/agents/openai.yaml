@@ -2,5 +2,3 @@ interface:
   display_name: "Correct"
   short_description: "Diagnose mistakes and propose focused prevention"
   default_prompt: "Use $correct to investigate this mistake and propose how to prevent it."
-policy:
-  allow_implicit_invocation: false
