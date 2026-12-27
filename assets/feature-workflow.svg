@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="832" viewBox="0 0 960 832" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="946" viewBox="0 0 960 946" role="img" aria-labelledby="title description">
   <title id="title">Supercodex · From idea to verified feature</title>
-  <desc id="description">One workflow for a large feature. Use $suggest to choose an idea, $grill-with-docs to agree on a spec, and $plan to define work packages. Approving the plan does not authorize implementation. For each package, authorize $attack, verify the result with $validate and ask $review to include uncommitted changes. Finally, run $validate across the whole feature. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $inspect if rules change.</desc>
+  <desc id="description">Choose an idea with $suggest, agree on a spec with $grill-with-docs and approve a $plan. Authorize $attack for each package, run $validate and use $review for a guide including local edits from this task. Validate the whole feature. Use $plan check to find gaps without edits, $plan refresh to update the plan and $review refresh to preserve review notes. Use $correct to investigate mistakes and $inspect to check revised rules.</desc>
   <defs>
     <style>
       text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #162541 }
@@ -15,7 +15,7 @@
       .path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
     </style>
     <clipPath id="frame">
-      <rect width="960" height="832" rx="22"/>
+      <rect width="960" height="946" rx="22"/>
     </clipPath>
     <pattern id="grid" width="34" height="19.6" patternUnits="userSpaceOnUse">
       <path d="M0 0 34 19.6M34 0 0 19.6" stroke="#cbd2fa" stroke-width="1" fill="none"/>
@@ -130,7 +130,7 @@
       <text x="480" y="574" class="command">$validate</text>
       <text x="480" y="606" class="copy">Test the agreed scenarios,<tspan x="480" dy="25">including any browser flows.</tspan></text>
       <text x="790" y="574" class="command">$review</text>
-      <text x="790" y="606" class="copy">Ask for a diff walkthrough<tspan x="790" dy="25">including uncommitted edits.</tspan></text>
+      <text x="790" y="606" class="copy">Get an IDE guide with<tspan x="790" dy="25">local edits from this task.</tspan></text>
     </g>
 
     <path d="M42 658H918" stroke="#38526e"/>
@@ -141,7 +141,17 @@
     <text x="82" y="698" font-size="20" font-weight="700" style="fill:#fff">Repeat for each package.</text>
     <text x="440" y="698" font-size="20" style="fill:#fff">Finish with <tspan class="prompt" fill="#77ebcd">$validate</tspan> across the whole feature.</text>
 
-    <g transform="translate(0 724)">
+    <rect y="724" width="960" height="114" fill="#f4f6ff"/>
+    <g text-anchor="middle">
+      <text x="170" y="765" class="command" style="font-size:22px">$plan check</text>
+      <text x="170" y="797" class="copy">Find gaps in the plan<tspan x="170" dy="24">without editing it.</tspan></text>
+      <text x="480" y="765" class="command" style="font-size:22px">$plan refresh</text>
+      <text x="480" y="797" class="copy">Update the plan and<tspan x="480" dy="24">keep stable package IDs.</tspan></text>
+      <text x="790" y="765" class="command" style="font-size:22px">$review refresh</text>
+      <text x="790" y="797" class="copy">Update the guide and<tspan x="790" dy="24">preserve review notes.</tspan></text>
+    </g>
+    <path d="M325 744V818M635 744V818" stroke="#c8cff1"/>
+    <g transform="translate(0 838)">
       <rect width="960" height="108" fill="#d9f9ef"/>
       <g transform="translate(72 54)" class="path" stroke="#086456" aria-hidden="true">
         <path d="M-29-8a30 30 0 1 1 3 23M-29-22V-8H-15" stroke-width="3.5"/>

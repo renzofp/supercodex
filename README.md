@@ -50,7 +50,7 @@ and restart Codex.
 
 ## Existing projects
 
-![Use $context for a briefing or $context refresh to save the project map. Choose $explain to trace behavior, $inspect to assess a bug report or compare code with current rules. For an authorized fix, use $attack then $validate. Create missing app guides with $validation-skills or update them with $validation-skills refresh. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $inspect if rules change.](assets/existing-project-workflow.svg)
+![Use $context for a briefing, $context check to assess the map and $context refresh to save it. Trace behavior with $explain, assess bugs and rules with $inspect or identify coverage gaps with $validate check. Authorize $attack before running $validate. Use $validation-skills to create missing guides, check to report gaps or refresh to update them. Use $correct to investigate mistakes and approve edits separately.](assets/existing-project-workflow.svg)
 
 ### First use in a project (optional)
 
@@ -93,7 +93,7 @@ as in `$plan check WP-02` or `/supercodex:plan check WP-02`.
 
 ### Large feature example
 
-![Feature workflow. Choose an idea with $suggest, approve the spec with $grill-with-docs and the plan with $plan. Authorize $attack for each package, run $validate and ask $review to include uncommitted changes. Run $validate on the full feature at the end. Use $correct to find out why a mistake happened and how to prevent it. Approve edits first. Run $inspect if rules change.](assets/feature-workflow.svg)
+![Choose an idea with $suggest, agree on a spec with $grill-with-docs and approve a $plan. Authorize $attack for each package, run $validate and use $review for a guide including local edits from this task. Validate the whole feature. Use $plan check to find gaps without edits, $plan refresh to update the plan and $review refresh to preserve review notes. Use $correct to investigate mistakes and $inspect to check revised rules.](assets/feature-workflow.svg)
 
 Skip unnecessary steps. Verify the integrated workflow after the last package.
 **Approving a spec, design or plan doesn't authorize implementation.** Specify the scope separately.
