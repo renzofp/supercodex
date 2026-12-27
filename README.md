@@ -1,6 +1,6 @@
 # Supercodex
 
-Codex skills and specialist agents for understanding, planning, building and checking software.
+One set of skills and specialist roles for Codex and Claude Code. Use either host to understand, plan, build and check software.
 
 [Installation](#installation) · [Existing projects](#existing-projects) · [Workflow cheat sheet](#workflow-cheat-sheet) · [Skill catalog](#choose-a-skill)
 
@@ -8,14 +8,26 @@ Codex skills and specialist agents for understanding, planning, building and che
 
 ## Installation
 
-On macOS or Linux with Git installed, run this from the Supercodex checkout.
+On macOS or Linux, run either command from a trusted Supercodex checkout, or run both separately. Keep the checkout in place and open a fresh session in the project you want to work on.
 
-```sh
-bash install.sh
-```
+| Host | Prerequisites | Install or update | First prompt |
+| --- | --- | --- | --- |
+| Codex | Bash and Git | `bash install.sh` | `$help` |
+| Claude Code | Bash, Python 3.11+ with PyYAML and [personal plugins](https://code.claude.com/docs/en/plugins/create#make-a-plugin-load-in-every-session) enabled | `bash install.sh --claude` | `/supercodex:help` |
 
-Keep the checkout in place. Open your project in a fresh Codex chat.
-[See what the installer changes](#what-the-installer-changes).
+Examples below use Codex syntax. On Claude Code, replace `$` with `/supercodex:` in workflow commands, keeping the arguments. For example, `$context refresh` becomes `/supercodex:context refresh`. Native `/context` still shows Claude's context usage.
+
+Both hosts read the same workflow files. Edits to workflow bodies and shared policies take effect in a fresh session. Reinstall after changes to role definitions or the skill list. Keep one coordinator per task when switching hosts. Read the project's handoff and recheck permissions before resuming.
+
+### Claude Code
+
+`--claude` runs alone. It generates a [personal plugin](claude/README.md) in `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/supercodex/` and records ownership separately. The plugin reads shared policies and workflows from this checkout when invoked. Reinstall after moving the checkout or changing skill metadata or the generator. See the [removal and recovery guide](claude/README.md#update-or-remove) before moving installed files. Removing it leaves shared source edits in place.
+
+**Claude-only installs leave Git ignores unchanged.** Before staging, check for `.supercodex/handoffs/`. To keep handoffs local in one repository, optionally add `.supercodex/handoffs/` to its [local exclude file](https://git-scm.com/docs/gitignore) (normally `.git/info/exclude`). Already tracked files stay tracked.
+
+### Codex
+
+The [Codex installer](#what-the-installer-changes) links skills and copies roles. It needs neither Python nor Claude Code.
 
 <details>
 <summary>Updating skills and agents</summary>
@@ -33,15 +45,14 @@ and restart Codex.
 
 ### First use in a project (optional)
 
-For each project you work on regularly, open it in Codex and send this once
+For each project you work on regularly, open it in your chosen host and send this once
 to create a [project map](#what-gets-saved) for future chats.
 
 ```text
 $context refresh
 ```
 
-Codex can get oriented without a map. It never creates or updates one
-automatically. Run the same prompt again when major changes make the map stale.
+Either host can get oriented without a map. Creating or updating one requires an explicit request. Run the same prompt again when major changes make the map stale.
 
 ## Workflow cheat sheet
 
@@ -52,7 +63,7 @@ and skip unnecessary steps.
 | Goal | Suggested sequence |
 | --- | --- |
 | Learn Supercodex or choose a workflow | `$help` for an overview, `$help I want to build a new feature` for a sequence, or `$help What should I use now?` to continue this chat |
-| Get a read-only briefing in chat | Run `$context` when joining a project, returning after a break or checking Codex's understanding. For a narrower briefing, try `$context Focus on how orders reach the warehouse.` |
+| Get a read-only briefing in chat | Run `$context` when joining a project, returning after a break or checking the assistant's understanding. For a narrower briefing, try `$context Focus on how orders reach the warehouse.` |
 | Save a project map for future chats | Run `$context refresh` [once per project](#first-use-in-a-project-optional) and again when the map is stale. |
 | Understand existing behaviour | `$explain` |
 | Check code against current project rules | `$recheck` for a read-only comparison, including after a rule changes. |
@@ -78,13 +89,13 @@ $review Include my uncommitted changes.
 
 ## Choose a skill
 
-Codex can select `$context`, `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
+Both hosts can select `$context`, `$suggest`, `$explain`, `$plan`, `$review`, `$recheck` and `$domain-modeling`
 automatically. Invoke the others by name.
 
 Every skill [checks the map](instructions/working-agreements.md#project-documentation)
 before working on a project, even for small tasks. Skills in the same chat
 reuse an unchanged map. A general question like bare `$help` needs no project.
-Codex silently runs `$context` when substantial work needs more background.
+Both hosts can use `$context` silently when substantial work needs more background.
 Run `$context` yourself for a briefing.
 
 | Skill | When to use it |
@@ -126,7 +137,7 @@ Run `$context` yourself for a briefing.
   for each overnight run or substantial task that's costly to resume.
   It records progress, checks, blockers and the next authorized action.
 
-Check project maps, plans and review guides before staging. Only handoffs are added to Git ignores.
+Check project maps, plans and review guides before staging. Only the Codex installer adds a handoff ignore pattern.
 
 ## Project validation
 
@@ -144,13 +155,13 @@ $validation-skills refresh all apps under ~/projects, preview only
 
 Version each app's `.agents/skills/validate-<app>/` in its repository.
 `$validate` and `$overnight` automatically read matching guides, skip ambiguous
-matches and fill gaps from code and tests.
+matches and fill gaps from code and tests. Both hosts read these guides as files in the active project. You can use `/supercodex:validate` without registering an app command in Claude.
 
 ## Coordination and permissions
 
 The [coordinator](instructions/delegation.md) integrates specialist work, parallelizes
 independent edits and routes sensitive changes for security review.
-`context_explorer` requires separate jbcontext setup.
+`context_explorer` requires separate jbcontext setup. Claude uses the seven `supercodex:<role>` agents with the session model. Its five read-only roles can use Read, Glob and Grep. The coordinator supplies authorized command evidence. The two implementation roles inherit the session's tools.
 
 Project restrictions apply. Skills grant no Git or deployment permissions.
 Creating or removing [worktrees](instructions/worktrees.md) requires explicit
@@ -184,6 +195,29 @@ The installer respects `core.excludesFile`, falling back to
 </details>
 
 ## Optional Git rules
+
+### Claude Code permissions
+
+The installer leaves settings and permissions alone. If access to the shared checkout is blocked, review the path Claude reports. To allow workflow reads across projects, replace `~/projectsplus/supercodex` with your trusted checkout path in each rule. The Git examples are independent of that read grant. Merge only the entries you want into the matching lists in your Claude user settings (`~/.claude/settings.json` by default), preserving existing rules and hooks.
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Read(~/projectsplus/supercodex/README.md)",
+      "Read(~/projectsplus/supercodex/instructions/*.md)",
+      "Read(~/projectsplus/supercodex/*/SKILL.md)",
+      "Read(~/projectsplus/supercodex/third-party-skills/*/*.md)"
+    ],
+    "ask": ["Bash(git commit *)", "Bash(git push *)", "Bash(git reset *)"],
+    "deny": ["Bash(git reset --hard *)"]
+  }
+}
+```
+
+[Claude checks deny before ask and allow](https://code.claude.com/docs/en/permissions). These read rules cover the catalog, policies, skills and format guides. They grant no access to the checkout's handoffs. Other settings can grant additional access. The Bash rules prompt for direct commits, pushes and resets, and block `git reset --hard` with or without trailing arguments. They match specific command forms. For example, the push rule misses `git -C repo push`.
+
+### Codex Git rules
 
 Review [git.rules](rules/git.rules), run `bash install.sh --git-rules` and restart
 Codex. This links the file into `~/.codex/rules/`. Add `--linus /absolute/path/to/linus`

@@ -6,9 +6,18 @@ parallelize only independent work with disjoint file ownership.
 
 ## Choose roles
 
+**Codex**
+
 Pass the [role name](../agents/) as `agent_type` to `spawn_agent`. A task name
 alone does not select a role. Use `fork_turns="none"` for fresh assignments.
 Role files set model and reasoning overrides. Agents inherit parent permissions.
+
+**Claude Code**
+
+Use a fresh `Agent(subagent_type="supercodex:<role>")` call for each assignment.
+Replace `<role>` with the exact name below. Follow the [Claude guidance](claude.md).
+
+**Shared roles**
 
 | Task | Role |
 | --- | --- |
@@ -32,7 +41,8 @@ state the limitation and proceed directly where authorized.
 ## Assign and supervise
 
 - Give each agent the checkout, task, file ownership, references, interfaces,
-  dependencies, approved criteria, permitted checks and expected output.
+  dependencies, approved criteria, applicable project restrictions, permitted
+  checks and expected output.
   Ordinary tasks need no separate interview or spec.
 - The coordinator handles the skill's [project map check](working-agreements.md#project-documentation)
   and passes relevant findings in each assignment. Subagents consult the map

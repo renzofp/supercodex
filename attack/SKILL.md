@@ -15,7 +15,7 @@ Do not write, run or delegate browser tests. List any needed browser checks in t
 
 ## Coordinate
 
-- Own scope, integration and verification. For each assignment, start a fresh agent with the named `agent_type` and `fork_turns="none"`. Provide only the issue, acceptance criteria, relevant files or references, constraints and bounded task.
+- Own scope, integration and verification. For each assignment, start a fresh agent in the [named role](../instructions/delegation.md#choose-roles). Provide only the issue, acceptance criteria, relevant files or references, constraints and bounded task.
 - Parallelize only disjoint edits. Give an indivisible change to the specialist responsible for its main behavior. Preserve unrelated work.
 - Substitute a fresh generic agent only for an unavailable role. Keep the same task and limits and report the substitution. If delegation is unavailable, implement directly, perform separate self-reviews and disclose the lack of independent review.
 - Monitor workers and interrupt scope drift or retry loops. Retry only with new evidence or a changed approach. Report specific blockers and continue independent work.

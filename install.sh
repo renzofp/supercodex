@@ -1,6 +1,19 @@
 #!/bin/bash
 set -eu
 repo=$(cd "$(dirname "$0")" && pwd -L)
+third_party_skills=(correct domain-modeling grill-me grill-with-docs grilling)
+for arg in "$@"; do
+    if [[ "$arg" == --claude ]]; then
+        if (( $# != 1 )); then
+            echo "Use bash install.sh --claude alone, without Codex options." >&2
+            exit 1
+        fi
+        echo "Claude-only installation leaves Git ignores unchanged. Files in .supercodex/handoffs/ may be staged." >&2
+        command -v python3 >/dev/null || { echo "Claude installation requires Python 3.11+ and PyYAML." >&2; exit 1; }
+        exec python3 -B "$repo/claude/install.py" "${third_party_skills[@]}"
+    fi
+done
+
 codex_home=${CODEX_HOME:-"$HOME/.codex"}
 third_party="$repo/third-party-skills"
 git_rules=false
@@ -9,7 +22,7 @@ while (( $# )); do
     case "$1" in
         --git-rules) git_rules=true ;;
         --linus) shift; linus=$(cd "${1:?Missing Linus checkout}" && pwd -P) ;;
-        *) echo "Usage: bash install.sh [--git-rules] [--linus PATH]" >&2; exit 1 ;;
+        *) echo "Usage: bash install.sh [--git-rules] [--linus PATH] | bash install.sh --claude" >&2; exit 1 ;;
     esac
     shift
 done
@@ -36,7 +49,6 @@ if [[ -n "$linus" ]]; then
     [[ -f "$linus/docs/agents/working-agreements.md" ]] || fail "Unexpected Linus checkout: $linus"
 fi
 
-third_party_skills=(correct domain-modeling grill-me grill-with-docs grilling)
 for file in LICENSE correct/LICENSE domain-modeling/ADR-FORMAT.md domain-modeling/GLOSSARY-FORMAT.md; do
     [[ -s "$third_party/$file" ]] || fail "Missing $third_party/$file"
 done

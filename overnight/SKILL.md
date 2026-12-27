@@ -5,7 +5,7 @@ description: Run $attack and $validate unattended after agreeing on a solution. 
 
 # Overnight
 
-Read [`$attack`](../attack/SKILL.md) and [`$validate`](../validate/SKILL.md). The coordinator runs both phases using each skill's constraints, named `agent_type` assignments and fallbacks. Do not spawn another team around them.
+Read [`$attack`](../attack/SKILL.md) and [`$validate`](../validate/SKILL.md) directly. The coordinator runs both phases using each skill's constraints, named roles and fallbacks. Do not spawn another team around them.
 
 ## Start or resume
 

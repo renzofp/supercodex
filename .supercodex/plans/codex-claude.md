@@ -1,6 +1,6 @@
 # One Supercodex skill set for Codex and Claude Code
 
-**Proposed for approval.** The agreed direction is one maintained set of skills, a local Claude Code plugin and unchanged Codex behavior. This plan authorizes no execution.
+**Approved.** Maintain one set of skills, add a local Claude Code plugin and preserve Codex behavior. Implementation requires separate authorization.
 
 ## What stays shared
 
@@ -8,7 +8,7 @@
 - Keep one [delegation policy](../../instructions/delegation.md), [working agreement](../../instructions/working-agreements.md) and [worktree policy](../../instructions/worktrees.md). Separate host instructions from decisions about which role to use, permitted actions, independent review and fallbacks. Project restrictions always apply.
 - Both hosts use the target project's maps, plans, handoffs and [app guides](../../validate/SKILL.md#optional-app-guidance). Preserve path checks and file formats. One coordinator owns a task at a time.
 
-## Proposed Claude integration
+## Claude integration
 
 Use `bash install.sh --claude` for a [personal plugin](https://code.claude.com/docs/en/plugins/create#make-a-plugin-load-in-every-session) in `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/supercodex/`. No marketplace, global instruction imports, permission grants or changes to consumer repositories. Supercodex policy loads with its workflows. Claude can still select the seven automatic skills.
 
@@ -24,7 +24,7 @@ Workflow and policy edits should apply in a fresh session without regeneration. 
 
 ## Work packages
 
-**Codex links are live.** Stage changes to linked workflows and policies in a disposable fixture through WP-05. Keep a task-local patch and original contents across sessions if needed. No second maintained tree or Git worktree. All checks below are proposed. Run only authorized checks and separate live sessions from offline checks.
+**Codex links are live.** Stage changes to linked workflows and policies in a disposable fixture through WP-05. Keep a task-local patch and original contents across sessions if needed. No second maintained tree or Git worktree. Run only authorized checks and separate live sessions from offline checks.
 
 ### WP-01 · Capture Codex behavior before changes
 

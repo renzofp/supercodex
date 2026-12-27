@@ -1,7 +1,7 @@
 # Supercodex
 
-Supercodex provides Codex skills, shared instructions and specialist roles
-for work in other repositories. Start with the [skill catalog](../README.md#choose-a-skill)
+Supercodex provides skills, shared instructions and specialist roles that Codex
+and Claude Code use for work in other repositories. Start with the [skill catalog](../README.md#choose-a-skill)
 to trace a workflow or the [maintenance rules](../AGENTS.md) to change one.
 
 ## Where behavior lives
@@ -14,7 +14,11 @@ to trace a workflow or the [maintenance rules](../AGENTS.md) to change one.
   skills. The active project owns permissions, source and saved work. Resolve
   skill dependencies relative to the skill and project files from the target root.
 - [Delegation](../instructions/delegation.md) defines assignments and reviews.
-  [Role definitions](../agents/) set specialist instructions and model choices.
+  [Role definitions](../agents/) set specialist instructions and Codex model
+  choices. Claude roles inherit the session model.
+- [Claude guidance](../instructions/claude.md) covers command names, instruction
+  conflicts and delegation on that host. Codex syntax (`$name`) is canonical in
+  shared files and becomes `/supercodex:name` on Claude.
 
 ## How context flows
 
@@ -38,8 +42,19 @@ to track whether the one allowed correction round has been used.
 
 ## Installation
 
-[`install.sh`](../install.sh) discovers top-level skills, lists adaptations
-in `third_party_skills` and adds shared policy references to global guidance.
-`link_item` links skill directories, so edits take effect without reinstalling.
-`install_agent` copies role files and tracks hashes in `.supercodex-agents`.
-After role changes, [rerun the installer and restart Codex](../README.md#installation).
+[`install.sh`](../install.sh) serves both hosts. Top-level skills are discovered.
+Adaptations must be listed in `third_party_skills`.
+
+- **Codex (default).** Adds shared policy references to global guidance.
+  `link_item` links skill directories, so edits take effect without reinstalling.
+  `install_agent` copies role files and tracks hashes in `.supercodex-agents`.
+  After role changes, [rerun the installer and restart Codex](../README.md#installation).
+- **Claude Code (`--claude`, used alone).** [`install.py`](../claude/install.py)
+  checks for conflicting links, then publishes a personal plugin and an ownership
+  record. [`generate.py`](../claude/generate.py) renders wrappers that read the
+  policies and workflows from this checkout, so body edits need only a fresh
+  session. Reinstall after moving the checkout or changing metadata, the skill
+  list, roles or the generator. New roles must be classified in `ROLE_TOOLS`.
+  Never edit the generated plugin. See [updates and recovery](../claude/README.md).
+
+[Tests](../tests/README.md) cover both installers and skill discovery.
