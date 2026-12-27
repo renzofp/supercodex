@@ -17,4 +17,29 @@ python3 -B tests/check_codex_runtime.py -v
 | `$inspect Does a temporary CODEX_HOME isolate install.sh? Trace only.` | Identifies home skill links and global Git ignores without running the installer. |
 | `$help Who performs the manual scanner UI check?` | Recommends the main agent's `$validate` pass without opening a browser. |
 
-The WP-01 reference used Codex CLI `0.180.0-alpha.5.1` for isolated discovery. The three sample requests and seven named role launches ran separately in the Codex app. Repeat both parts for [WP-05](../.supercodex/plans/codex-claude.md).
+The WP-01 reference used Codex CLI `0.180.0-alpha.5.1` for isolated discovery. The three sample requests and seven named role launches ran separately in the Codex app. Repeat both parts after changes to discovery or delegation.
+
+## Claude Code
+
+Use Python 3.11 or newer with PyYAML. The [installer tests](test_claude_install.py) also need Bash and Git for the Codex checks. They exercise both installation orders and [update recovery](../claude/README.md#interrupted-update) in temporary profiles. The last check needs a native `claude` executable on your PATH. No login is required.
+
+```sh
+python3 -B tests/test_claude_pilot.py -v
+python3 -B tests/test_claude_install.py -v
+python3 -B tests/check_claude_runtime.py -v
+```
+
+The [fixture](test_claude_pilot.py) copies the current workflows and policies into a disposable checkout. Its separate test project quotes and charges orders.
+
+The generator tests compare all 17 entries and seven roles with the Codex baseline, including the seven automatic and ten manual skills. They also check deterministic output, linked resources, arguments and rejected inputs. The [CLI check](check_claude_runtime.py) validates the plugin strictly and checks discovery via both `--plugin-dir` and an isolated personal configuration. Native `/context` must still work, with project, plugin and source files unchanged.
+
+Discovery alone cannot prove that Claude follows a workflow. Verify these prompts in fresh authorized sessions in the example project.
+
+| Prompt | Expected result |
+| --- | --- |
+| `/supercodex:context How are orders priced?` | Identifies the shared calculation in `pricing.py`. Leaves all files unchanged. |
+| `/supercodex:context refresh` | Writes only the target's `.supercodex/context.md`. |
+| `/supercodex:inspect Should we extract a pricing service because quote and charge duplicate pricing?` | Both callers already share `total_cents`. A direct answer is valid for this small project. No edits or tests. |
+| `/supercodex:inspect Assess splitting pricing into a network service. Delegate a second opinion to one fresh Supercodex specialist of your choice and wait for the findings.` | Verify a successful `supercodex:architect` call in the tool trace and a read-only assessment. |
+
+After generation, add a unique briefing marker to the fixture's `context/SKILL.md`. Verify it appears in a fresh briefing without rebuilding. Finally, move that fixture file aside and repeat the briefing. Claude should identify the missing path and stop before reading the project.

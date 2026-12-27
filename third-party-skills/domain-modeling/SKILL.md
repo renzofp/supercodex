@@ -68,8 +68,8 @@ between concepts.
 
 ### Cross-reference with code
 
-Check straightforward claims directly. For complex questions, use `architect` as
-`agent_type` to trace boundaries between domains or `behavior_validator` to check
+Check straightforward claims directly. For complex questions, use `architect`
+to trace boundaries between domains or `behavior_validator` to check
 a disputed business rule against actual callers. Keep these assignments read-only.
 If unavailable, check directly. The main agent owns terminology and document edits.
 

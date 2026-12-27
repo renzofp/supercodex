@@ -55,6 +55,7 @@ class InstallerFixture:
         agreements.write_text("Fixture agreements\n")
         self.config.write_text(self.git_settings)
         for pattern in (
+            "README.md", "claude/*.py",
             "install.sh", "rules/git.rules", "instructions/*.md", "agents/*.toml",
             "[!.]*/SKILL.md", "[!.]*/agents/openai.yaml", "third-party-skills/LICENSE",
             "third-party-skills/correct/LICENSE", "third-party-skills/*/*.md",

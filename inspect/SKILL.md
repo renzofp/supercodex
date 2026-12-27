@@ -11,7 +11,7 @@ Stay read-only by default and respect project permissions. Without separate auth
 
 ## Coordinate
 
-Handle simple reports directly. For complex cases, select the relevant `agent_type`.
+Handle simple reports directly. For complex cases, select the relevant [role](../instructions/delegation.md#choose-roles).
 
 - Use `debugger` for failures and `behavior_validator` for disputed regressions.
 - Use `change_auditor` for scope reviews, unnecessary complexity, overengineering and simplification assessments.

@@ -19,9 +19,9 @@ Derive missing or stale checks from the task, code and existing tests. Run indep
 
 ## Coordinate
 
-Select roles by `agent_type`. The main agent owns manual browser verification.
+Use the [named roles](../instructions/delegation.md#choose-roles). The main agent owns manual browser verification.
 
-- Assign a fresh `behavior_validator` with `fork_turns="none"` to check the original requirements against the changes and test evidence independently.
+- Assign a fresh `behavior_validator` to check the original requirements against the changes and test evidence independently.
 - Use `debugger` to diagnose unexpected failures without applying fixes.
 - If delegating test edits, assign UI and Playwright tests to `frontend` and service or API tests to `backend`. Specify each agent's writable test files.
 
@@ -52,9 +52,11 @@ Follow project conventions. Reuse coverage and write or extend tests for gaps. R
 2. **Unit tests** — Write focused tests for affected logic and edge cases. Run them and related existing tests against the final changes.
 3. **Server** — If the app is offline, start a temporary local server or ask the user to start it if necessary. Stop any server you started when verification ends.
 4. **Playwright** — Write and run UI tests asserting visible outcomes and relevant persistence. Identify mocks. Unless a specific browser is required, prefer Playwright's Firefox build or WebKit when available. Avoid Chrome and repeated launches of any crashing browser.
-5. **Manual live browser** — The main agent must exercise the running app in its own built-in browser (`@Browser`). Never delegate this pass or substitute an automated run or trace. Record the environment, steps, expectations and observations.
+5. **Manual live browser** — The main agent must exercise the running app in `@Browser` on Codex or an authorized live browser on Claude Code. Never delegate this pass or substitute an automated run or trace. Record the environment, steps, expectations and observations.
 
-If standalone Playwright cannot launch, the main agent runs equivalent automated checks through the built-in browser's Playwright interface, then performs a separate manual pass. Report the fallback and browser-specific gaps. Check browser availability in the main session before declaring live testing blocked.
+If standalone Playwright cannot launch, the main agent runs equivalent automated checks through the built-in browser's Playwright interface on Codex. On Claude Code, use an authorized equivalent or report automation blocked. Report the fallback and browser-specific gaps.
+
+Perform the manual pass separately even if automation is blocked. Check live browser availability in the main session and report that pass blocked if unavailable.
 
 Keep failures visible. Continue independent checks and explain skipped, blocked or inapplicable layers.
 

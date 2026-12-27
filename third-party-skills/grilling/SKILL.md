@@ -25,7 +25,7 @@ Use this format:
 ```
 
 Check simple facts directly. When substantial research warrants delegation, select
-`architect` as `agent_type` for dependencies and tradeoffs or `debugger` for disputed
+`architect` for dependencies and tradeoffs or `debugger` for disputed
 failure causes. Keep research read-only and follow project search rules. If a role
 is unavailable, investigate directly. Only defer questions that depend on pending
 research. The main agent conducts the interview and asks the user to decide.
