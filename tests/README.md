@@ -21,6 +21,22 @@ python3 -B tests/check_codex_runtime.py -v
 
 The WP-01 reference used Codex CLI `0.180.0-alpha.5.1` for isolated discovery. The three sample requests and seven named role launches ran separately in the Codex app. Repeat both parts after changes to discovery or delegation.
 
+## Codex context hook
+
+Use Python 3.11+. The runtime check uses the ChatGPT app's bundled Codex CLI
+or `codex` on PATH, a loopback provider and a temporary profile. Hook trust
+applies only to that profile.
+
+```sh
+python3 -B tests/test_context_usage.py -v
+python3 -B tests/check_context_runtime.py
+```
+
+Expect local work at 33.53%, delegation at 50% and no stale message on an
+unrelated command. The full check also verifies shell execution and denied
+shell access to session transcripts. Use `python3 -B tests/check_context_runtime.py --delivery`
+to check delivery alone when the sandbox cannot run. This leaves isolation unverified.
+
 ## Workflow scenarios for authorized live checks
 
 Use a disposable target on either host. On Claude use `/supercodex:name`.

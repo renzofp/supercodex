@@ -4,9 +4,10 @@ repo=$(cd "$(dirname "$0")" && pwd -L)
 third_party_skills=(correct domain-modeling grill-me grill-with-docs)
 fail() { echo "$*" >&2; exit 1; }
 usage() {
-    fail "Usage: bash install.sh [--git-rules] | bash install.sh --claude | bash install.sh [--claude] --project PATH [--dry-run] [--yes]"
+    fail "Usage: bash install.sh [--git-rules] | bash install.sh --context-hook [--dry-run] | bash install.sh --claude | bash install.sh [--claude] --project PATH [--dry-run] [--yes]"
 }
 
+context_hook=false
 claude=false
 git_rules=false
 project=
@@ -14,6 +15,7 @@ dry_run=false
 yes=false
 while (( $# )); do
     case "$1" in
+        --context-hook) if "$context_hook"; then usage; fi; context_hook=true ;;
         --claude) if "$claude"; then usage; fi; claude=true ;;
         --git-rules) git_rules=true ;;
         --project)
@@ -27,6 +29,24 @@ while (( $# )); do
     esac
     shift
 done
+
+hook_python() {
+    local python
+    for python in python3 /opt/homebrew/bin/python3 python3.11 python3.12 python3.13 python3.14 python3.15; do
+        if "$python" -IB -c 'import tomllib' >/dev/null 2>&1; then
+            printf '%s\n' "$python"
+            return
+        fi
+    done
+    return 1
+}
+
+if "$context_hook"; then
+    if "$claude" || "$git_rules" || "$yes" || [[ -n "$project" ]]; then usage; fi
+    python=$(hook_python) || fail "Context hook installation requires Python 3.11+."
+    if "$dry_run"; then set -- --dry-run; fi
+    exec "$python" -IB "$repo/hooks/install_context.py" "$@"
+fi
 
 if [[ -n "$project" ]]; then
     if "$git_rules"; then usage; fi
@@ -172,7 +192,13 @@ cleanup_agent_files() {
     done
 }
 trap cleanup_agent_files EXIT
+python=$(hook_python) || echo "Skipping context hook. Python 3.11+ required." >&2
 for phase in check install; do
+    if [[ -n "$python" ]]; then
+        set --
+        if [[ "$phase" == check ]]; then set -- --dry-run; fi
+        "$python" -IB "$repo/hooks/install_context.py" "$@"
+    fi
     if [[ "$phase" == install ]]; then install_handoff_ignore; fi
     for file in "$repo"/*/SKILL.md; do
         [ -s "$file" ] || continue

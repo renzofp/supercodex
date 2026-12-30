@@ -83,7 +83,24 @@ Without `--project`, `--claude` generates a [personal plugin](claude/README.md) 
 
 ### Codex
 
-The global [Codex installer](#what-the-installer-changes) links skills and copies roles. It needs neither Python nor Claude Code.
+The global [Codex installer](#what-the-installer-changes) links skills and copies roles.
+With Python 3.11+ it also installs the [coordinator context hook](#coordinator-context-hook).
+Otherwise it warns and skips the hook.
+Project and Claude installs leave Codex user settings alone.
+
+#### Coordinator context hook
+
+To preview or install just the user hook, run these from the checkout with Python 3.11+.
+
+```sh
+bash install.sh --context-hook --dry-run
+bash install.sh --context-hook
+```
+
+Review the [hook](hooks/context_usage.py) in **Settings > Hooks** or `/hooks`
+and approve it if you trust it. During `$attack`, the coordinator runs
+`echo supercodex-context` as a standalone command. The hook reads the current
+session transcript locally to report usage. It cannot block edits or force delegation.
 
 <details>
 <summary>Updating skills and agents</summary>
@@ -238,11 +255,9 @@ complexity risks require scope review, and sensitive access changes require
 security review. Stricter workflows such as `$overnight` keep their own requirements.
 
 [`$attack`](attack/SKILL.md#coordinator-context) hands implementation and fixes
-to a fresh agent at **50% of the coordinator's usable context window**.
-This precaution reserves room for integration and verification. The exact
-point where coding quality declines is unknown. If the host hides usage,
-the coordinator relies on signs of context pressure and cannot guarantee
-an exact cutoff.
+to a fresh agent at **50% or more of the coordinator's usable context window**.
+Codex also delegates without a fresh, trusted [hook](#coordinator-context-hook)
+reading below 50%. Claude Code uses signs of context pressure if usage is unavailable.
 
 `context_explorer` requires separate jbcontext setup. Claude uses the seven `supercodex:<role>` agents with the session model. Its five read-only roles can use Read, Glob and Grep. The coordinator supplies authorized command evidence. The two implementation roles inherit the session's tools.
 
@@ -258,6 +273,7 @@ approval, even overnight.
 | --- | --- |
 | `~/.agents/skills/` | Links all skills to this checkout. |
 | `~/.codex/agents/` | Copies seven [specialist roles](agents/) as regular TOML files. |
+| `~/.codex/config.toml` and `~/.codex/supercodex/` | Registers a Bash `PreToolUse` hook and copies its versioned script when Python 3.11+ is available. Leaves trust decisions to you. |
 | Global `AGENTS.md` or nonempty `AGENTS.override.md` | Links the [working agreements](instructions/working-agreements.md) and [delegation policy](instructions/delegation.md). |
 | Global Git ignore file | Adds `.supercodex/handoffs/` once. Tracked files stay tracked. |
 

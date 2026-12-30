@@ -55,7 +55,7 @@ class InstallerFixture:
             subprocess.run(["git", "--version"], env=self.env, check=True, capture_output=True)
         self.config.write_text(self.git_settings)
         for pattern in (
-            "README.md", "claude/*.py",
+            "README.md", "claude/*.py", "hooks/*.py",
             "install.sh", "project_install.py", "rules/git.rules", "instructions/*.md", "agents/*.toml",
             "[!.]*/SKILL.md", "[!.]*/agents/openai.yaml", "third-party-skills/LICENSE",
             "third-party-skills/correct/LICENSE", "third-party-skills/*/*.md",

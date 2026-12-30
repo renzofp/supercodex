@@ -17,24 +17,32 @@ Do not write, run or delegate browser tests. List any needed browser checks in t
 
 ## Coordinator context
 
-Before editing, including each correction, check how much of the coordinator's
-usable context window is occupied. Recheck after substantial context growth.
-At **50% used or more** (50% remaining or less), delegate implementation.
+The coordinator checks before implementation, before each correction and after
+substantial context growth. Stricter delegation requirements still apply.
+
+**Codex** — Run exactly `echo supercodex-context` as a standalone `exec_command`.
+On Desktop, when `exec_command` is nested in `functions.exec`, use exactly
+`text(await tools.exec_command({cmd:"echo supercodex-context"}))` as the entire call.
+Wait for the fresh developer hook message for that call. Only a trusted
+`Supercodex context ... Continue locally.` permits local edits. The hook checks
+for **below 50% used** before rounding. Delegate on `Delegate.` or if the check is
+unavailable, missing, stale, ambiguous or untrusted. Shell output never counts.
+Do not inspect transcripts or configuration or change trust to obtain a reading.
+
+**Claude Code** — Delegate at **50% used or more** (50% remaining or less).
 Use the host's current percentage or divide active tokens by the session's
 usable window. Never substitute cumulative usage or the model's advertised maximum.
+If usage is unavailable, delegate when the host warns of context pressure or
+earlier requirements are repeatedly lost. Otherwise follow the usual delegation policy.
 
-If usage is unavailable, do not invent a percentage. Delegate when the host
-warns of context pressure or earlier requirements are repeatedly lost.
-Otherwise follow the usual delegation policy.
-
-When this safeguard applies, use a fresh worker without inherited conversation
-history. Give a concise brief under the [delegation policy](../instructions/delegation.md#choose-roles).
+When this check requires delegation, give a fresh worker without inherited
+conversation history a bounded assignment under the [delegation policy](../instructions/delegation.md#choose-roles).
 Retain supervision, integration and verification. If no such worker is available,
 defer edits, report the blocker and continue safe independent work.
 
 ## Implement and review
 
-1. Implement directly by default. Follow the [delegation policy](../instructions/delegation.md) when specialist help adds value or delegation is required. When delegating, use `frontend` for UI and `backend` for logic, APIs and persistence. Keep indivisible changes with the owner of the main behavior. Make the smallest complete change using existing patterns. Preserve unrelated work and avoid speculative abstractions and unnecessary dependencies.
+1. Implement directly only when the context check and [delegation policy](../instructions/delegation.md) permit it. Delegate when specialist help adds value or delegation is required. Use `frontend` for UI and `backend` for logic, APIs and persistence. Keep indivisible changes with the owner of the main behavior. Make the smallest complete change using existing patterns. Preserve unrelated work and avoid speculative abstractions and unnecessary dependencies.
    - For bugs, reuse or write a focused unit regression test when practical, low-cost and permitted. Confirm it fails for the expected reason before editing the implementation and passes after the fix.
    - For refactors, use existing tests or small characterization checks to capture observable behavior before editing and verify it stays the same afterward. Keep intentional behavior changes separate.
    - If a pre-check is impractical or unauthorized, report the gap and use the best permitted alternative.
