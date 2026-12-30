@@ -34,4 +34,4 @@ Apply these rules in every phase and include them in every assignment.
 
 ## Report
 
-Combine both skills' reports. Separate initial findings from final results, identify fixes and unresolved items, and assess the final code's commit readiness. Include material assumptions, deferred work, verification gaps and the exact input needed to resume.
+Combine both skills' reports with one consolidated list of every file changed across all phases. Separate initial findings from final results, identify fixes and unresolved items, and assess the final code's commit readiness. Include material assumptions, deferred work, verification gaps and the exact input needed to resume.

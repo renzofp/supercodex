@@ -30,9 +30,11 @@ Check hidden connections such as signals, shared caches and scheduled jobs.
 Verify each handoff by matching routes, identifiers or payloads on both sides.
 Flag missing links instead of assuming similarly named components connect.
 
-Handle simple questions directly. Follow project search rules and the
-[delegation policy](../instructions/delegation.md). Use `architect` for
-substantial cross-system tracing and `behavior_validator` for disputed rules.
+Reuse established findings and handle simple questions directly. Follow project
+search rules and the [delegation policy](../instructions/delegation.md).
+Delegate substantial cross-system tracing to `architect` when independent
+investigation reduces uncertainty, enables parallel work or preserves the
+coordinator's context. Use `behavior_validator` for disputed rules as needed.
 Reconcile independent findings before describing the combined flow.
 
 ## Make the answer verifiable

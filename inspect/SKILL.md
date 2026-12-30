@@ -21,14 +21,16 @@ Cite the rule, affected file and line, consequence and smallest correction. If n
 
 ## Coordinate
 
-Handle simple questions directly. For complex cases, select the relevant [role](../instructions/delegation.md#choose-roles).
+Handle simple questions directly. For complex cases, delegate when a separate investigation, specialist focus or independent challenge would materially improve the assessment. Always follow the [delegation policy](../instructions/delegation.md) for required reviews, including their fallbacks. Require `security_reviewer` for sensitive access, trust changes or data exposure.
+
+When delegation is warranted, match the assignment to the role.
 
 - Use `debugger` for failures and `behavior_validator` for disputed regressions.
 - Use `change_auditor` for scope reviews, unnecessary complexity, overengineering and simplification assessments.
-- Use `architect` for proposed architectural changes and `security_reviewer` for sensitive access or data exposure.
+- Use `architect` for proposed architectural changes.
 - Use `context_explorer` for unfamiliar code only when available and permitted by project search rules.
 
-If a role is unavailable, investigate directly or give a generic agent the same bounded task. Keep all delegates under the same read-only limits.
+If an optional role is unavailable, investigate directly or give a generic agent the same bounded task. Keep all delegates under the same read-only limits.
 
 ## Investigate
 

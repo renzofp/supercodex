@@ -52,5 +52,6 @@ defer edits, report the blocker and continue safe independent work.
 ## Verify and report
 
 - Run relevant permitted unit tests on the final changes. Report results and distinguish confirmed pre-existing failures from unknown causes.
-- Summarize changes, review findings, resolutions and remaining risks.
-- List outstanding browser workflows and expected outcomes. State which changes are ready to commit and which material gaps limit that judgment, even when unit tests pass. If ready, suggest a short commit message per affected repository.
+- Summarize changes, review findings, resolutions and remaining risks. List every file changed for the task, including new files.
+- Explain skipped or blocked checks that apply. List outstanding browser workflows and expected outcomes. State which changes are ready to commit and which material gaps limit that judgment, even when unit tests pass.
+- If ready, suggest a short commit message per affected repository only when requested or useful.

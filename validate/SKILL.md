@@ -25,13 +25,13 @@ Derive missing or stale checks from the task, code and existing tests. Run indep
 
 ## Coordinate
 
-Use the [named roles](../instructions/delegation.md#choose-roles). The main agent owns manual browser verification.
+Use the [named roles and fallback rules](../instructions/delegation.md#choose-roles).
 
 - Assign a fresh `behavior_validator` to check the original requirements against the changes and test evidence independently.
 - Use `debugger` to diagnose unexpected failures without applying fixes.
 - If delegating test edits, assign UI and Playwright tests to `frontend` and service or API tests to `backend`. Specify each agent's writable test files.
 
-Only substitute a generic agent for an unavailable role. Keep the same task and limits and report the substitution. If delegation is unavailable, verify directly and disclose the lack of independent review.
+Only substitute a generic agent for an unavailable role. If delegation is unavailable, verify directly and disclose the lack of independent review.
 
 ## Review
 
@@ -66,13 +66,13 @@ If standalone Playwright cannot launch, the main agent runs equivalent automated
 
 Perform the manual pass separately even if automation is blocked. Check live browser availability in the main session and report that pass blocked if unavailable.
 
-Keep failures visible. Continue independent checks and explain skipped, blocked or inapplicable layers.
+Keep failures visible. Continue independent checks and explain why any applicable checks were skipped or blocked.
 
 ## Report
 
 - Lead with each finding's necessity, branch attribution, evidence and disposition. Separate reviewed changes from verification edits.
 - For each material workflow, give the action, expected and observed outcomes, and concise evidence such as a before/after value, screenshot or assertion result. Verify relevant side effects and persistence by reloading or reading back state. Capture failing steps and errors or unexpected states. Redact secrets and personal data before saving or sharing evidence. Identify gaps caused by mocks or access limits.
-- Report each layer separately with commands, actual pass/fail/skip counts, manual observations and failure reproduction steps. Distinguish confirmed pre-existing failures, unknown causes and environment problems.
-- List changed files by repository and comparison base with lines added and deleted per file. Identify verification edits, include untracked tests and mark binary or unavailable counts explicitly.
+- Report each applicable layer separately with commands, actual pass/fail/skip counts, manual observations and failure reproduction steps. Distinguish confirmed pre-existing failures, unknown causes and environment problems.
+- List every changed file by repository and comparison base, including untracked tests. Identify verification edits and flag any gaps in the list or unknown bases. Include lines added and deleted per file only when requested or useful, marking binary or unavailable counts explicitly.
 - State remaining risks and commit and merge readiness. A failed mandatory requirement blocks completion even if it also fails on the base. Mark readiness unverified when required evidence is missing. Separately, block on regressions only when evidence proves the branch introduced or worsened a defect requiring a fix before merge. For each blocker, show what changed relative to the base, who or what is affected, and why deferring the fix is unacceptable. A new code path alone does not prove a regression. Keep unproven regressions separate from acceptance failures.
-- If ready, suggest a short commit message per affected repository. Stop after reporting.
+- If ready, suggest a short commit message per affected repository only when requested or useful. Stop after reporting.
