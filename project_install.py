@@ -55,8 +55,6 @@ def discover(root):
         for name in dirs.copy():
             if name.startswith(".") or name in SKIP or (path / name).is_symlink():
                 dirs.remove(name)
-                if name != ".git":
-                    print(f"Skip {path / name} (hidden, dependency, output or link)")
 
 
 def raise_error(error):

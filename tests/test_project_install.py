@@ -72,7 +72,8 @@ class ProjectInstallTests(unittest.TestCase):
             info = f.root / "git metadata/info"
             info.mkdir(exist_ok=True)
             (info / "exclude").write_text("/.agents/\n/.codex/\n/.claude/\n/AGENTS.md\n/CLAUDE.md\n")
-            skipped = [root / directory / "child" for directory in ("vendor", "node_modules", "dist", ".git")]
+            skipped = [root / directory / "child" for directory in
+                       ("vendor", "node_modules", "dist", "__pycache__", ".hidden", ".git")]
             external = f.root / "external"
             for path in [*skipped, external]:
                 (path / ".git").mkdir(parents=True)
@@ -88,7 +89,9 @@ class ProjectInstallTests(unittest.TestCase):
             for host in HOSTS:
                 preview = self.install(f, root, host, "--dry-run")
                 self.assertIn(str(nested), preview)
-                self.assertIn("node_modules", preview)
+                for path in skipped:
+                    self.assertNotIn(str(path.parent), preview)
+                self.assertNotIn(str(root / "linked"), preview)
                 self.install(f, root, host, "--yes")
                 for target in (root, repo, nested):
                     self.assert_installed(f, target, host)
