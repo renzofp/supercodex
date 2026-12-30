@@ -2,7 +2,7 @@
 
 One set of skills and specialist roles for Codex and Claude Code. Use either host to understand, plan, build and check software.
 
-[Installation](#installation) · [Existing projects](#existing-projects) · [Workflow cheat sheet](#workflow-cheat-sheet) · [Skill catalog](#choose-a-skill)
+[Installation](#installation) · [Verify your installation](#verify-your-installation) · [Existing projects](#existing-projects) · [Workflow cheat sheet](#workflow-cheat-sheet) · [Skill catalog](#choose-a-skill)
 
 Start with `$help` to choose a workflow or `$help check` to inspect your installation.
 For everyday questions use `$explain` to trace behavior, `$inspect` to judge a claim
@@ -26,7 +26,7 @@ Both hosts read the same workflow files. Edits to workflow bodies and shared pol
 `$grill-with-docs` for the [shared interview](third-party-skills/grilling/INTERVIEW.md).
 The former `$grilling` command is now an internal guide. Codex retires matching obsolete
 links after installing replacements. Claude regenerates the command list.
-Open a fresh session and run `$help check` or `/supercodex:help check`.
+[Verify your installation](#verify-your-installation) after upgrading.
 
 ### Python setup
 
@@ -117,10 +117,9 @@ bash install.sh --context-hook --dry-run
 bash install.sh --context-hook
 ```
 
-Review the [hook](hooks/context_usage.py) in **Settings > Hooks** or `/hooks`
-and approve it if you trust it. During `$attack`, the coordinator runs
-`echo supercodex-context` as a standalone command. The hook reads the current
-session transcript locally to report usage. It cannot block edits or force delegation.
+The hook reads the current session transcript locally only for
+`echo supercodex-context`. Follow the [verification steps](#verify-your-installation)
+to review and trust it. The hook reports usage and `$attack` decides whether to delegate.
 
 <details>
 <summary>Updating skills and agents</summary>
@@ -131,6 +130,30 @@ Otherwise, or for renames and [role](agents/) changes, rerun `bash install.sh`
 and restart Codex.
 
 </details>
+
+### Verify your installation
+
+After installing or updating, open a fresh trusted session at the project root
+in each host you use. Claude Code looks for the project plugin where you start it.
+
+- [ ] **Codex** — Run `$help check`.
+- [ ] **Claude Code** — Run `/supercodex:help check`.
+- [ ] **Inventory** — Expect 15 skills and seven specialist roles. Check for missing, duplicate or stale entries. Explicit-only skills may be absent from the automatic list.
+- [ ] **Codex hook, if installed** — Open **Settings → Hooks** or `/hooks`. Find the `PreToolUse` command under `$CODEX_HOME/supercodex/` (default `~/.codex/supercodex/`). Review the [helper](hooks/context_usage.py) and trust it only if you approve. Recheck trust after a hook update.
+- [ ] **Live hook check** — Send this prompt in a fresh Codex chat after trusting the hook.
+
+```text
+Run echo supercodex-context as a standalone exec_command.
+On Desktop, use the following as the entire functions.exec call.
+text(await tools.exec_command({cmd:"echo supercodex-context"}))
+Report the fresh Supercodex context hook message, including usage and the delegation decision.
+```
+
+A successful reading starts with `Supercodex context usage.total_tokens=` and
+reports `Continue locally.` below 50% or `Delegate.` at 50% or above.
+The shell echo alone proves nothing about hook delivery. If the message is
+missing or usage is unknown, check the hook path and trust, then retry in a
+fresh chat. Codex `$attack` delegates edits without a trusted reading.
 
 ## Existing projects
 
