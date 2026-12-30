@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import sys
 import unittest
@@ -114,6 +115,23 @@ class ClaudeInstallTests(unittest.TestCase):
             install_claude(f)
             self.assertEqual(snapshot(f.root), before_repeat)
 
+    def test_checkout_python_preferred_without_activation(self):
+        with claude_fixture() as f:
+            block_command(f, "python3")
+            local = f.repo / ".venv/bin/python"
+            local.parent.mkdir(parents=True)
+            local.write_text(f'exec {shlex.quote(sys.executable)} "$@"\n')
+            local.chmod(0o700)
+            target = f.root / "workspace"
+            target.mkdir()
+            for flags in ((), ("--claude",)):
+                install_claude(f, *flags, "--project", str(target), "--dry-run")
+            install_claude(f)
+            self.assert_plugin(f)
+            self.assertFalse((f.home / "unexpected-command").exists())
+            local.unlink()
+            self.assertIn("Incomplete Supercodex .venv", self.assert_rejected(f))
+
     def test_both_orders(self):
         codex = test_codex_install.CodexInstallTests()
         for first in ("claude", "codex"):
@@ -121,8 +139,10 @@ class ClaudeInstallTests(unittest.TestCase):
                 if first == "claude":
                     install_claude(f)
                     original = snapshot(f.claude)
-                block_command(f, "python3")
-                f.env["PATH"] = str(f.root / "bin") + ":" + f.env["PATH"]
+                local = f.repo / ".venv/bin/python"
+                local.parent.mkdir(parents=True)
+                local.write_text('echo called > "$HOME/unexpected-command"\nexit 90\n')
+                local.chmod(0o700)
                 conflict = f.skills / "help"
                 conflict.parent.mkdir(parents=True)
                 conflict.symlink_to(f.home)
@@ -142,7 +162,9 @@ class ClaudeInstallTests(unittest.TestCase):
                     self.assertEqual(snapshot(f.claude), original)
                 else:
                     self.assertFalse(f.claude.exists())
-                (f.root / "bin/python3").unlink()
+                local.unlink()
+                local.parent.rmdir()
+                local.parent.parent.rmdir()
                 paths = (f.home, f.codex, f.root / "xdg", f.repo)
                 before = [snapshot(path) for path in paths]
                 install_claude(f)

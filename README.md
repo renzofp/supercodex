@@ -28,6 +28,26 @@ The former `$grilling` command is now an internal guide. Codex retires matching 
 links after installing replacements. Claude regenerates the command list.
 Open a fresh session and run `$help check` or `/supercodex:help check`.
 
+### Python setup
+
+For project installs and Claude Code, run this once from the Supercodex checkout
+with Python 3.11 or newer. On Apple Silicon with Homebrew you can substitute
+`/opt/homebrew/bin/python3.12` for `python3` in both commands.
+
+```sh
+python3 -m venv --without-pip .venv
+python3 -m pip --python .venv/bin/python install -r requirements.txt
+```
+
+This uses the base interpreter's pip (22.3+) to install PyYAML only inside
+`.venv`. Rerun the second command when [requirements.txt](requirements.txt)
+changes. A standard venv with its own pip works too.
+
+`install.sh` uses the checkout's `.venv/bin/python` without activation. If
+`.venv` is absent it uses `python3` on PATH. Only Claude requires PyYAML.
+The installer never installs dependencies. The user-wide Codex context hook
+keeps its separate interpreter selection.
+
 ### Install in a directory
 
 Use `--project PATH` to install in an existing directory and the Git repositories

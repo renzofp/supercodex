@@ -30,6 +30,21 @@ while (( $# )); do
     shift
 done
 
+installer_python() {
+    local python=python3 check="import tomllib" needs="Python 3.11+"
+    if [[ -d "$repo/.venv" ]]; then
+        python="$repo/.venv/bin/python"
+        [[ -x "$python" ]] || fail "Incomplete Supercodex .venv. Follow Python setup in README.md."
+    fi
+    if "$claude"; then
+        check="import tomllib, yaml"
+        needs="$needs and PyYAML"
+    fi
+    "$python" -B -c "$check" >/dev/null 2>&1 ||
+        fail "Installation requires $needs. Follow Python setup in README.md (requirements.txt)."
+    printf '%s\n' "$python"
+}
+
 hook_python() {
     local python
     for python in python3 /opt/homebrew/bin/python3 python3.11 python3.12 python3.13 python3.14 python3.15; do
@@ -50,20 +65,20 @@ fi
 
 if [[ -n "$project" ]]; then
     if "$git_rules"; then usage; fi
-    command -v python3 >/dev/null || fail "Project installation requires Python 3.11+."
+    python=$(installer_python)
     set -- --project "$project"
     if "$claude"; then set -- --claude "$@"; fi
     if "$dry_run"; then set -- "$@" --dry-run; fi
     if "$yes"; then set -- "$@" --yes; fi
-    exec python3 -B "$repo/project_install.py" "$@" -- "${third_party_skills[@]}"
+    exec "$python" -B "$repo/project_install.py" "$@" -- "${third_party_skills[@]}"
 fi
 
 if "$dry_run" || "$yes"; then usage; fi
 if "$claude"; then
     if "$git_rules"; then usage; fi
     echo "Claude-only installation leaves Git ignores unchanged. Files in .supercodex/handoffs/ may be staged." >&2
-    command -v python3 >/dev/null || fail "Claude installation requires Python 3.11+ and PyYAML."
-    exec python3 -B "$repo/claude/install.py" "${third_party_skills[@]}"
+    python=$(installer_python)
+    exec "$python" -B "$repo/claude/install.py" "${third_party_skills[@]}"
 fi
 
 codex_home=${CODEX_HOME:-"$HOME/.codex"}
