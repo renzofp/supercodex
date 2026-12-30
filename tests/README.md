@@ -1,14 +1,16 @@
 # Codex regression baseline
 
-Run from the Supercodex checkout on macOS or Linux. Both checks exercise the current installer on disposable inputs with isolated homes and Git configuration. Neither needs a real Linus checkout or a model login.
+Run from the Supercodex checkout on macOS or Linux. These checks exercise the current installer on disposable inputs with isolated homes and Git configuration. None requires a second checkout or a model login.
 
 ```sh
 python3 -B tests/test_codex_install.py -v
+python3 -B tests/test_project_install.py -v
 python3 -B tests/check_codex_runtime.py -v
 ```
 
 1. **Installer.** The first command uses standard-library Python, Bash and Git. Compare paths, contents and conflicts against the [fixed expectations](test_codex_install.py). Review a changed role before updating its pinned Git blob ID.
-2. **Fresh CLI.** The second command resolves `codex` on your PATH. Child processes use only `/usr/bin:/bin`, so use a native CLI if a wrapper needs Node elsewhere. Expect 15 enabled user skills in `skills/list`, the nine [automatic skills](../README.md#choose-a-skill) in the initial prompt, the policy pointer and all seven role names. Ignore bundled system skills. Check for CLI format changes before treating a mismatch as a regression.
+   The project suite uses Python 3.11+ and PyYAML to exercise both host installers, nested repositories, ownership conflicts, relocation and repeat installs.
+2. **Fresh CLI.** The third command resolves `codex` on your PATH. Child processes use only `/usr/bin:/bin`, so use a native CLI if a wrapper needs Node elsewhere. Expect 15 enabled user skills in `skills/list`, the nine [automatic skills](../README.md#choose-a-skill) in the initial prompt, the policy pointer and all seven role names. Ignore bundled system skills. Check for CLI format changes before treating a mismatch as a regression.
 3. **Live session.** When authorized, try the prompts below in fresh sessions. Launch a fresh task in each named role and check its response against source. Record the host, version, failures and substitutions. Discovery and generic fallback agents cannot establish a successful named launch.
 
 | Prompt | Expected result |

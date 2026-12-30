@@ -27,8 +27,6 @@ def claude_fixture(*, default=False, profile="claude"):
 
 
 def install_claude(f, *args, check=True):
-    if "--linus" in args:
-        Path(args[args.index("--linus") + 1]).resolve().relative_to(f.root)
     for key in ("HOME", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "XDG_CONFIG_HOME",
                 "GIT_CONFIG_GLOBAL", "TMPDIR"):
         if key in f.env:
@@ -135,23 +133,17 @@ class ClaudeInstallTests(unittest.TestCase):
                 self.assertEqual(snapshot(f.root), before)
                 conflict.unlink()
                 codex.assert_install(f)
-                toolkit = f.linus / ".agents/toolkit"
                 rules = f.codex / "rules/git.rules"
-                self.assertFalse(os.path.lexists(toolkit))
-                self.assertFalse(os.path.lexists(rules))
-                codex.assert_install(f, linus=True)
-                self.assertEqual(os.readlink(toolkit), str(f.repo))
                 self.assertFalse(os.path.lexists(rules))
                 codex.assert_install(f, git_rules=True)
                 self.assertEqual(os.readlink(rules), str(f.repo / "rules/git.rules"))
-                codex.assert_install(f, linus=True, git_rules=True)
                 self.assertFalse((f.home / "unexpected-command").exists())
                 if first == "claude":
                     self.assertEqual(snapshot(f.claude), original)
                 else:
                     self.assertFalse(f.claude.exists())
                 (f.root / "bin/python3").unlink()
-                paths = (f.home, f.linus, f.codex, f.root / "xdg", f.repo)
+                paths = (f.home, f.codex, f.root / "xdg", f.repo)
                 before = [snapshot(path) for path in paths]
                 install_claude(f)
                 self.assertEqual([snapshot(path) for path in paths], before)
@@ -159,10 +151,24 @@ class ClaudeInstallTests(unittest.TestCase):
                 self.assertEqual(f.ignore.read_text(), ".supercodex/handoffs/\n")
                 self.assert_plugin(f)
 
+    def test_invalid_scope_rejected_before_dispatch(self):
+        with claude_fixture() as f:
+            block_command(f, "git")
+            block_command(f, "python3")
+            for args in (
+                ("--project",), ("--project", ""), ("--project", "--claude"),
+                ("--project", ".", "--project", "."), ("--dry-run",), ("--yes",),
+                ("--git-rules", "--project", "."), ("--project", ".", "--git-rules"),
+                ("--project", ".", "--unknown"), ("--unknown",),
+            ):
+                for host in ((), ("--claude",)):
+                    with self.subTest(host=host, args=args):
+                        self.assertIn("Usage", self.assert_rejected(f, *host, *args))
+
     def test_mixed_options_and_missing_dependencies(self):
         with claude_fixture() as f:
             block_command(f, "git")
-            for flags in (("--git-rules",), ("--linus", str(f.linus))):
+            for flags in (("--git-rules",), ("--unknown",), ("--claude",)):
                 self.assert_rejected(f, "--claude", *flags)
                 self.assert_rejected(f, *flags, "--claude")
             inject(f, 'raise ModuleNotFoundError("No module named yaml")\n', "yaml")

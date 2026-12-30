@@ -1,5 +1,7 @@
 # Claude Code installation and recovery
 
+For [project installations](../README.md#install-in-a-directory), use `bash install.sh --claude --project PATH`. The profile paths and recovery steps below apply only to user-wide installations.
+
 Use `bash install.sh --claude` alone from a trusted Supercodex checkout with Python 3.11+ and PyYAML. The installer never installs prerequisites. Run `python3 -c 'import tomllib, yaml'` to check the interpreter on your PATH. See [permissions](../README.md#claude-code-permissions) if Claude cannot read the checkout.
 
 Paths below are relative to `${CLAUDE_CONFIG_DIR:-$HOME/.claude}`. Keep this profile separate from the checkout, Codex and `~/.agents`. The installer leaves settings, permissions and Git ignores alone. **Claude-only users may stage `.supercodex/handoffs/` accidentally.** Check staged files before committing.

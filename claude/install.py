@@ -13,7 +13,10 @@ import unicodedata
 from pathlib import Path
 
 try:
-    from generate import render, write_plugin
+    if __package__:
+        from .generate import render, write_plugin
+    else:
+        from generate import render, write_plugin
 except ImportError as error:
     sys.exit(f"Claude installation requires Python 3.11+ with PyYAML: {error}")
 

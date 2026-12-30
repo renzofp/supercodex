@@ -28,10 +28,16 @@ settings, write files or request broader access for this check.
 1. Compare the catalog with source skills, metadata and invocation policies.
    Check the shared policy files and internal interview reference. Look for
    obsolete commands, duplicate names and broken links.
-2. For Codex, compare user skill links with this checkout, installed role
-   copies with source and the effective global guidance with the expected
-   policy references. Respect `CODEX_HOME` for roles and guidance.
-3. For Claude, compare accessible wrappers with current names, descriptions,
+2. Check the active project and user profile separately. Look for a project
+   ownership record at `.codex/.supercodex.json` or `.claude/.supercodex.json`.
+   Check recorded paths and hashes against actual files. Report missing,
+   conflicting or overlapping installations and interrupted updates.
+   For Codex, compare each scope's `.agents/skills` links, role copies and
+   effective guidance with source. Respect `CODEX_HOME` for global roles and
+   guidance. Check local `.codex/agents` and the applicable project guide.
+3. For Claude, check the project plugin under `.claude/skills/supercodex`,
+   the personal plugin under `CLAUDE_CONFIG_DIR` or `~/.claude`, and local
+   `CLAUDE.md` guidance. Compare accessible wrappers with current names, descriptions,
    invocation flags and source paths, allowing for host syntax. Check role
    names and ownership information where available. Distinguish stale
    generated metadata from workflow bodies read directly at invocation.

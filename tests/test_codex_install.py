@@ -34,7 +34,6 @@ class InstallerFixture:
         self.repo = root / "source checkout"
         self.home = root / "home"
         self.skills = self.home / ".agents/skills"
-        self.linus = root / "fake linus"
         self.ignore = root / "custom excludes"
         self.config = root / "gitconfig"
         self.git_settings = f'[core]\n    excludesFile = "{self.ignore}"\n'
@@ -52,13 +51,12 @@ class InstallerFixture:
         }
         (root / "tmp").mkdir()
         self.home.mkdir()
-        agreements = self.linus / "docs/agents/working-agreements.md"
-        agreements.parent.mkdir(parents=True)
-        agreements.write_text("Fixture agreements\n")
+        if os.uname().sysname == "Darwin":
+            subprocess.run(["git", "--version"], env=self.env, check=True, capture_output=True)
         self.config.write_text(self.git_settings)
         for pattern in (
             "README.md", "claude/*.py",
-            "install.sh", "rules/git.rules", "instructions/*.md", "agents/*.toml",
+            "install.sh", "project_install.py", "rules/git.rules", "instructions/*.md", "agents/*.toml",
             "[!.]*/SKILL.md", "[!.]*/agents/openai.yaml", "third-party-skills/LICENSE",
             "third-party-skills/correct/LICENSE", "third-party-skills/*/*.md",
             "third-party-skills/*/agents/openai.yaml",
@@ -77,7 +75,7 @@ class InstallerFixture:
     def agents(self):
         return self.codex / "agents"
 
-    def install(self, *, linus=False, git_rules=False, check=True):
+    def install(self, *, git_rules=False, check=True):
         self.repo.resolve().relative_to(self.root)
         self.codex.resolve().relative_to(self.root)
         for key in ("HOME", "CLAUDE_CONFIG_DIR", "XDG_CONFIG_HOME",
@@ -95,9 +93,6 @@ class InstallerFixture:
         if excludes.stdout != os.fsencode(self.ignore) + b"\n":
             raise ValueError("Unexpected Git excludes file")
         args = ["/bin/bash", "install.sh"]
-        if linus:
-            self.linus.resolve().relative_to(self.root)
-            args.extend(["--linus", str(self.linus)])
         if git_rules:
             args.append("--git-rules")
         return subprocess.run(args, cwd=self.repo, env=self.env, check=check,
@@ -228,20 +223,17 @@ class CodexInstallTests(unittest.TestCase):
                 self.assertEqual(override.read_text(), content + (self.pointer(f) if content else ""))
                 self.assertEqual(f.ignore.read_text(), "*.cache\n.supercodex/handoffs/\n")
 
-    def test_optional_links(self):
-        for linus, rules in ((False, False), (True, False), (False, True), (True, True)):
-            with self.subTest(linus=linus, rules=rules), fixture() as f:
-                if not linus and not rules:
+    def test_optional_rules(self):
+        for rules in (False, True):
+            with self.subTest(rules=rules), fixture() as f:
+                if not rules:
                     del f.env["CODEX_HOME"]
-                self.assert_install(f, linus=linus, git_rules=rules)
-                for link, target, enabled in (
-                    (f.linus / ".agents/toolkit", f.repo, linus),
-                    (f.codex / "rules/git.rules", f.repo / "rules/git.rules", rules),
-                ):
-                    if enabled:
-                        self.assertEqual(os.readlink(link), str(target))
-                    else:
-                        self.assertFalse(os.path.lexists(link))
+                self.assert_install(f, git_rules=rules)
+                link = f.codex / "rules/git.rules"
+                if rules:
+                    self.assertEqual(os.readlink(link), str(f.repo / "rules/git.rules"))
+                else:
+                    self.assertFalse(os.path.lexists(link))
 
     def test_alias_cleanup(self):
         for original in ("repo", "home", "unrelated", "live"):
@@ -309,13 +301,13 @@ class CodexInstallTests(unittest.TestCase):
             self.assertEqual(snapshot(f.root), before)
 
     def test_occupied_links_abort_before_writes(self):
-        for destination in ("home/.agents/skills/help", "fake linus/.agents/toolkit", "codex/rules/git.rules"):
+        for destination in ("home/.agents/skills/help", "codex/rules/git.rules"):
             with self.subTest(destination=destination), fixture() as f:
                 link = f.root / destination
                 link.parent.mkdir(parents=True)
                 link.symlink_to(f.home)
                 before = snapshot(f.root)
-                result = f.install(linus=True, git_rules=True, check=False)
+                result = f.install(git_rules=True, check=False)
                 self.assertEqual(result.returncode, 1)
                 self.assertEqual(result.stderr, f"Existing path needs review: {link}\n")
                 self.assertEqual(snapshot(f.root), before)

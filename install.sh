@@ -2,32 +2,52 @@
 set -eu
 repo=$(cd "$(dirname "$0")" && pwd -L)
 third_party_skills=(correct domain-modeling grill-me grill-with-docs)
-for arg in "$@"; do
-    if [[ "$arg" == --claude ]]; then
-        if (( $# != 1 )); then
-            echo "Use bash install.sh --claude alone, without Codex options." >&2
-            exit 1
-        fi
-        echo "Claude-only installation leaves Git ignores unchanged. Files in .supercodex/handoffs/ may be staged." >&2
-        command -v python3 >/dev/null || { echo "Claude installation requires Python 3.11+ and PyYAML." >&2; exit 1; }
-        exec python3 -B "$repo/claude/install.py" "${third_party_skills[@]}"
-    fi
-done
+fail() { echo "$*" >&2; exit 1; }
+usage() {
+    fail "Usage: bash install.sh [--git-rules] | bash install.sh --claude | bash install.sh [--claude] --project PATH [--dry-run] [--yes]"
+}
 
-codex_home=${CODEX_HOME:-"$HOME/.codex"}
-third_party="$repo/third-party-skills"
+claude=false
 git_rules=false
-linus=
+project=
+dry_run=false
+yes=false
 while (( $# )); do
     case "$1" in
+        --claude) if "$claude"; then usage; fi; claude=true ;;
         --git-rules) git_rules=true ;;
-        --linus) shift; linus=$(cd "${1:?Missing Linus checkout}" && pwd -P) ;;
-        *) echo "Usage: bash install.sh [--git-rules] [--linus PATH] | bash install.sh --claude" >&2; exit 1 ;;
+        --project)
+            [[ -z "$project" && -n "${2:-}" && "${2:-}" != -* ]] || usage
+            project=$2
+            shift
+            ;;
+        --dry-run) dry_run=true ;;
+        --yes) yes=true ;;
+        *) usage ;;
     esac
     shift
 done
 
-fail() { echo "$*" >&2; exit 1; }
+if [[ -n "$project" ]]; then
+    if "$git_rules"; then usage; fi
+    command -v python3 >/dev/null || fail "Project installation requires Python 3.11+."
+    set -- --project "$project"
+    if "$claude"; then set -- --claude "$@"; fi
+    if "$dry_run"; then set -- "$@" --dry-run; fi
+    if "$yes"; then set -- "$@" --yes; fi
+    exec python3 -B "$repo/project_install.py" "$@" -- "${third_party_skills[@]}"
+fi
+
+if "$dry_run" || "$yes"; then usage; fi
+if "$claude"; then
+    if "$git_rules"; then usage; fi
+    echo "Claude-only installation leaves Git ignores unchanged. Files in .supercodex/handoffs/ may be staged." >&2
+    command -v python3 >/dev/null || fail "Claude installation requires Python 3.11+ and PyYAML."
+    exec python3 -B "$repo/claude/install.py" "${third_party_skills[@]}"
+fi
+
+codex_home=${CODEX_HOME:-"$HOME/.codex"}
+third_party="$repo/third-party-skills"
 
 global_excludes_file() (
     unset GIT_DIR GIT_WORK_TREE GIT_CONFIG GIT_CONFIG_PARAMETERS
@@ -43,10 +63,6 @@ handoff_pattern='.supercodex/handoffs/'
 [[ "$ignore_file" == /* ]] || fail "Expected an absolute global Git ignore path: $ignore_file"
 if [[ "$ignore_file" != /dev/null && ( -e "$ignore_file" || -L "$ignore_file" ) ]]; then
     [[ -f "$ignore_file" && -r "$ignore_file" ]] || fail "Cannot read Git ignore file: $ignore_file"
-fi
-
-if [[ -n "$linus" ]]; then
-    [[ -f "$linus/docs/agents/working-agreements.md" ]] || fail "Unexpected Linus checkout: $linus"
 fi
 
 for file in LICENSE correct/LICENSE grilling/INTERVIEW.md domain-modeling/ADR-FORMAT.md domain-modeling/GLOSSARY-FORMAT.md; do
@@ -67,7 +83,6 @@ link_item() {
         fail "Expected a directory: $parent"
     fi
     if [[ "$dst" -ef "$src" ]]; then
-        if [[ "$dst" == "$linus/.agents/toolkit" ]]; then return 0; fi
         # Flatten old indirect links (for example via a company checkout).
         if [[ ! -L "$dst" || "$(readlink "$dst")" == "$src" ]]; then return; fi
     elif [[ -e "$dst" ]]; then
@@ -178,7 +193,6 @@ for phase in check install; do
     for name in "${third_party_skills[@]}"; do
         link_item "$third_party/$name" "$HOME/.agents/skills/$name"
     done
-    if [[ -n "$linus" ]]; then link_item "$repo" "$linus/.agents/toolkit"; fi
     if "$git_rules"; then link_item "$repo/rules/git.rules" "$codex_home/rules/git.rules"; fi
 done
 if [[ ! -f "$guide" ]] || ! grep -Fxq "$pointer" "$guide"; then

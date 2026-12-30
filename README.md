@@ -10,7 +10,7 @@ or check rules, and `$suggest` to decide what to do next.
 
 ## Installation
 
-On macOS or Linux, run either command from a trusted Supercodex checkout, or run both separately. Keep the checkout in place and open a fresh session in the project you want to work on.
+For a user-wide installation on macOS or Linux, run either command from a trusted Supercodex checkout, or run both separately. Keep the checkout in place and open a fresh session in the project you want to work on.
 
 | Host | Prerequisites | Install or update | First prompt |
 | --- | --- | --- | --- |
@@ -28,20 +28,67 @@ The former `$grilling` command is now an internal guide. Codex retires matching 
 links after installing replacements. Claude regenerates the command list.
 Open a fresh session and run `$help check` or `/supercodex:help check`.
 
+### Install in a directory
+
+Use `--project PATH` to install in an existing directory and the Git repositories
+beneath it. Both scoped modes require Python 3.11+. Claude also needs PyYAML and
+support for trusted project plugins. Run from the Supercodex checkout.
+
+```sh
+bash install.sh --project ~/workspace --dry-run
+bash install.sh --project ~/workspace
+bash install.sh --claude --project ~/workspace
+```
+
+Review the listed roots before confirming. Use `--yes` for unattended installs
+in a trusted workspace. Rerun the same command after cloning another repository,
+moving the checkout or updating the toolkit. The installer skips directory links,
+hidden folders, submodules and common dependency and build folders. The workspace
+root and each discovered Git root receive their own installation, including the
+toolkit repo itself if it is inside the workspace.
+
+| Host | Project files |
+| --- | --- |
+| Codex | Skill links in `.agents/skills/`, role copies in `.codex/agents/` and a local `AGENTS.md` when no guide applies |
+| Claude Code | Generated plugin in `.claude/skills/supercodex/` and a local `CLAUDE.md` when absent |
+
+The installer previews changes and checks for conflicts across all roots before
+writing. Each host records ownership in its own `.supercodex.json` under
+`.codex/` or `.claude/`. Keep machine-specific files out of shared commits.
+In ordinary Git checkouts, scoped installs append exact generated paths to
+`.git/info/exclude`. Project guides stay in control. If a guide already exists,
+add any desired policy links yourself. On upgrade, the installer removes a
+legacy policy suffix only when the file exactly matches the indexed content
+plus that recorded suffix. Other edits are preserved. After customizing a
+generated guide, rerun setup to release its local exclusion.
+
+Review and unstage any previously staged generated files before upgrading.
+The installer never updates the index. Select the Git root when targeting
+a repository. Linked worktrees need matching shared excludes in advance.
+If Git still lists generated files, the installer rolls back that host's changes.
+Scoped installs leave global settings and Git ignores alone. Existing global installs stay
+active and can cause duplicate skills. Run `$help check` or
+`/supercodex:help check` in a fresh trusted session to check both scopes.
+
+If an update stops, preserve the host's `.supercodex-update/` directory and
+installation record. Once no installer is running, compare `previous/` with
+the live paths and the record before restoring backups. Resolve local changes
+before retrying. Never discard a backup or edit the record to force an update.
+
 ### Claude Code
 
-`--claude` runs alone. It generates a [personal plugin](claude/README.md) in `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/supercodex/` and records ownership separately. The plugin reads shared policies and workflows from this checkout when invoked. Reinstall after moving the checkout or changing skill metadata or the generator. See the [removal and recovery guide](claude/README.md#update-or-remove) before moving installed files. Removing it leaves shared source edits in place.
+Without `--project`, `--claude` generates a [personal plugin](claude/README.md) in `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/supercodex/` and records ownership separately. The plugin reads shared policies and workflows from this checkout when invoked. Reinstall after moving the checkout or changing skill metadata or the generator. See the [removal and recovery guide](claude/README.md#update-or-remove) before moving installed files. Removing it leaves shared source edits in place.
 
 **Claude-only installs leave Git ignores unchanged.** Before staging, check for `.supercodex/handoffs/`. To keep handoffs local in one repository, optionally add `.supercodex/handoffs/` to its [local exclude file](https://git-scm.com/docs/gitignore) (normally `.git/info/exclude`). Already tracked files stay tracked.
 
 ### Codex
 
-The [Codex installer](#what-the-installer-changes) links skills and copies roles. It needs neither Python nor Claude Code.
+The global [Codex installer](#what-the-installer-changes) links skills and copies roles. It needs neither Python nor Claude Code.
 
 <details>
 <summary>Updating skills and agents</summary>
 
-Linked skill edits need no reinstall. If you have the local `link.sh` helper,
+For project installs, rerun the same scoped command. For global installs, linked skill edits need no reinstall. If you have the local `link.sh` helper,
 run `bash link.sh context` here to add just `$context` and open a fresh chat.
 Otherwise, or for renames and [role](agents/) changes, rerun `bash install.sh`
 and restart Codex.
@@ -245,8 +292,7 @@ The installer leaves settings and permissions alone. If access to the shared che
 ### Codex Git rules
 
 Review [git.rules](rules/git.rules), run `bash install.sh --git-rules` and restart
-Codex. This links the file into `~/.codex/rules/`. Add `--linus /absolute/path/to/linus`
-independently or alongside this flag to link that checkout's `.agents/toolkit` to Supercodex.
+Codex. This global-only option links the file into `~/.codex/rules/`.
 
 Outside the sandbox, [Codex rules](https://developers.openai.com/codex/rules/)
 forbid the `git reset --hard` prefix and prompt for listed commands such as
