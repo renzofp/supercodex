@@ -1,6 +1,6 @@
 ---
 name: attack
-description: Implement the agreed change, use frontend or backend specialists and independent correctness and scope reviews, run unit tests, and report commit readiness. Invoke explicitly after agreeing on a solution.
+description: Implement the agreed change, delegate when useful or required, review according to risk, run unit tests and report commit readiness. Invoke explicitly after agreeing on a solution.
 ---
 
 # Attack
@@ -15,24 +15,34 @@ Confirm the change is necessary. For a code review fix, check whether this branc
 
 Do not write, run or delegate browser tests. List any needed browser checks in the report. `$validate` is an optional follow-up.
 
-## Coordinate
+## Coordinator context
 
-- Own scope, integration and verification. For each assignment, start a fresh agent in the [named role](../instructions/delegation.md#choose-roles). Provide only the issue, acceptance criteria, relevant files or references, constraints and bounded task.
-- Parallelize only disjoint edits. Give an indivisible change to the specialist responsible for its main behavior. Preserve unrelated work.
-- Substitute a fresh generic agent only for an unavailable role. Keep the same task and limits and report the substitution. If delegation is unavailable, implement directly, perform separate self-reviews and disclose the lack of independent review.
-- Monitor workers and interrupt scope drift or retry loops. Retry only with new evidence or a changed approach. Report specific blockers and continue independent work.
+Before editing, including each correction, check how much of the coordinator's
+usable context window is occupied. Recheck after substantial context growth.
+At **50% used or more** (50% remaining or less), delegate implementation.
+Use the host's current percentage or divide active tokens by the session's
+usable window. Never substitute cumulative usage or the model's advertised maximum.
+
+If usage is unavailable, do not invent a percentage. Delegate when the host
+warns of context pressure or earlier requirements are repeatedly lost.
+Otherwise follow the usual delegation policy.
+
+When this safeguard applies, use a fresh worker without inherited conversation
+history. Give a concise brief under the [delegation policy](../instructions/delegation.md#choose-roles).
+Retain supervision, integration and verification. If no such worker is available,
+defer edits, report the blocker and continue safe independent work.
 
 ## Implement and review
 
-1. Assign UI work to `frontend` and logic, APIs and persistence to `backend`. Request the smallest complete change using existing patterns. Avoid unrelated cleanup, speculative abstractions and unnecessary dependencies.
+1. Implement directly by default. Follow the [delegation policy](../instructions/delegation.md) when specialist help adds value or delegation is required. When delegating, use `frontend` for UI and `backend` for logic, APIs and persistence. Keep indivisible changes with the owner of the main behavior. Make the smallest complete change using existing patterns. Preserve unrelated work and avoid speculative abstractions and unnecessary dependencies.
    - For bugs, reuse or write a focused unit regression test when practical, low-cost and permitted. Confirm it fails for the expected reason before editing the implementation and passes after the fix.
    - For refactors, use existing tests or small characterization checks to capture observable behavior before editing and verify it stays the same afterward. Keep intentional behavior changes separate.
    - If a pre-check is impractical or unauthorized, report the gap and use the best permitted alternative.
-2. Integrate the changes. Assign independent, read-only reviews to `behavior_validator` for correctness and regressions and `change_auditor` for scope and complexity. Add `security_reviewer` for sensitive changes. Supply the original requirements and actual changes without the implementers' conclusions.
-3. Verify findings against the code. Assign justified, in-scope corrections to a fresh `frontend` or `backend` agent and recheck affected behavior. If a fix causes a regression, reassess the approach before patching further. Avoid cosmetic churn and open-ended review cycles.
+2. Integrate and self-review every change. Apply all [required independent reviews](../instructions/delegation.md#review-and-integrate) based on actual risk.
+3. Verify findings against the code. Recheck [coordinator context](#coordinator-context) before justified, in-scope fixes. Reuse the original worker when appropriate. Recheck affected behavior and reassess risk. If a fix causes a regression, reassess the approach before patching further. Avoid cosmetic churn and open-ended review cycles.
 
 ## Verify and report
 
-- Run relevant unit tests on the final changes. Report results and distinguish confirmed pre-existing failures from unknown causes.
-- Summarize changes, review findings, resolutions and remaining risks. List each changed file with lines added and deleted.
+- Run relevant permitted unit tests on the final changes. Report results and distinguish confirmed pre-existing failures from unknown causes.
+- Summarize changes, review findings, resolutions and remaining risks.
 - List outstanding browser workflows and expected outcomes. State which changes are ready to commit and which material gaps limit that judgment, even when unit tests pass. If ready, suggest a short commit message per affected repository.

@@ -1,8 +1,11 @@
 # Delegation
 
 The coordinator owns clarification, planning, assignments, integration and user
-communication. Explain why delegation helps. Keep coupled changes together and
-parallelize only independent work with disjoint file ownership.
+communication. Implement directly by default. Delegate when required or when
+parallel progress, resolving uncertainty or separate focus provides a concrete
+benefit. Use the smallest team and briefly explain material delegation.
+Keep coupled changes together and parallelize only independent work with
+disjoint file ownership. Preserve stricter skill requirements.
 
 ## Choose roles
 
@@ -14,7 +17,7 @@ Role files set model and reasoning overrides. Agents inherit parent permissions.
 
 **Claude Code**
 
-Use a fresh `Agent(subagent_type="supercodex:<role>")` call for each assignment.
+For new agents use `Agent(subagent_type="supercodex:<role>")`.
 Replace `<role>` with the exact name below. Follow the [Claude guidance](claude.md).
 
 **Shared roles**
@@ -29,14 +32,10 @@ Replace `<role>` with the exact name below. Follow the [Claude guidance](claude.
 | Scope, complexity, workarounds and cost | `change_auditor` |
 | Sensitive access or trust changes | `security_reviewer` |
 
-Use only relevant roles. For substantive implementation, use a fresh independent
-`behavior_validator`. Add an independent scope review when warranted or required
-by the skill. Use `security_reviewer` for all sensitive trust or access changes.
-Trivial edits need no separate review.
-
-If a role is unavailable, substitute a generic agent only when delegation is
-permitted. Preserve scope and report substitutions. If delegation is restricted,
-state the limitation and proceed directly where authorized.
+If a named role is unavailable and delegation is permitted, use a fresh generic
+agent with the same duties and limits. Report substitutions. If delegation is
+blocked, disclose missing independent checks, perform separate self-reviews
+and proceed directly only where authorized. Respect any required stop.
 
 ## Assign and supervise
 
@@ -52,9 +51,21 @@ state the limitation and proceed directly where authorized.
   delegate further, or create or remove [worktrees](worktrees.md).
 - Continue independent work while monitoring progress. Redirect drift and stalls.
   Retry only with new evidence or a changed approach. Stop unproductive work
-  and keep useful findings.
+  and keep useful findings. Reuse the responsible worker for related fixes
+  unless fresh context is required.
 
 ## Review and integrate
+
+Self-review every implementation. Assess the actual changes and combine all
+applicable reviews. Start a fresh, independent, read-only reviewer for each
+required role. An implementer cannot provide independent review of their work.
+
+- Require `behavior_validator` for material correctness or regression risk,
+  including operational business rules, data integrity or concurrency, contract
+  changes, complex logic with weak coverage and risky integrations.
+- Require `change_auditor` for meaningful scope, complexity, performance or
+  architectural risk.
+- Require `security_reviewer` for all sensitive access or trust changes.
 
 Give reviewers the original request and evidence without the author's conclusions.
 Compare criteria with the diff, source and checks. Report actionable findings and

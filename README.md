@@ -170,7 +170,7 @@ installed even when it is absent from the automatic list.
 | [`$grill-with-docs`](third-party-skills/grill-with-docs/SKILL.md) **explicit** | Interview me and maintain design documentation | Existing spec against decisions and requirements | Existing spec |
 | [`$domain-modeling`](third-party-skills/domain-modeling/SKILL.md) | Resolve project terminology and record agreed terms and decisions | Glossary and decision consistency | Existing terms and decision records |
 | [`$plan`](plan/SKILL.md) | Resolve technical choices and plan the agreed objective in verifiable packages | Dependencies, progress, requirements and gaps | Existing plan, preserving stable IDs |
-| [`$attack`](attack/SKILL.md) **explicit** | Implement the authorized task with independent reviews and unit tests | — | — |
+| [`$attack`](attack/SKILL.md) **explicit** | Check coordinator context, implement the authorized task, review by risk and run unit tests | — | — |
 | [`$validate`](validate/SKILL.md) **explicit** | Verify current work against requirements, including applicable live checks | Coverage and available results without execution | — |
 | [`$overnight`](overnight/SKILL.md) **explicit** | Start or resume agreed implementation and validation unattended, with one correction round across resumes | — | — |
 | [`$review`](review/SKILL.md) | Write a human IDE walkthrough of the current change | Guide accuracy and topics to reopen | Existing review guide |
@@ -231,8 +231,19 @@ matches and fill gaps from code and tests. Both hosts read these guides as files
 
 ## Coordination and permissions
 
-The [coordinator](instructions/delegation.md) integrates specialist work, parallelizes
-independent edits and routes sensitive changes for security review.
+The [coordinator](instructions/delegation.md) normally implements directly.
+Delegate when separate work or expertise helps. Every change gets a self-review.
+Material behavior risks require independent correctness review, meaningful
+complexity risks require scope review, and sensitive access changes require
+security review. Stricter workflows such as `$overnight` keep their own requirements.
+
+[`$attack`](attack/SKILL.md#coordinator-context) hands implementation and fixes
+to a fresh agent at **50% of the coordinator's usable context window**.
+This precaution reserves room for integration and verification. The exact
+point where coding quality declines is unknown. If the host hides usage,
+the coordinator relies on signs of context pressure and cannot guarantee
+an exact cutoff.
+
 `context_explorer` requires separate jbcontext setup. Claude uses the seven `supercodex:<role>` agents with the session model. Its five read-only roles can use Read, Glob and Grep. The coordinator supplies authorized command evidence. The two implementation roles inherit the session's tools.
 
 Project restrictions apply. Skills grant no Git or deployment permissions.
