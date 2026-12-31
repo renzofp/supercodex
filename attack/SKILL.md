@@ -32,6 +32,10 @@ Do not inspect transcripts or configuration or change trust to obtain a reading.
 **Claude Code** — Delegate at **50% used or more** (50% remaining or less).
 Use the host's current percentage or divide active tokens by the session's
 usable window. Never substitute cumulative usage or the model's advertised maximum.
+On Claude desktop, call `mcp__ccd_session_mgmt__get_usage` for this session before
+each check, loading it with ToolSearch if needed. Divide `context.tokensUsed` by
+`context.contextWindow` and ignore plan limits. Invoking this skill is the user's
+request for any delegation it requires.
 If usage is unavailable, delegate when the host warns of context pressure or
 earlier requirements are repeatedly lost. Otherwise follow the usual delegation policy.
 
